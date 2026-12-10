@@ -154,7 +154,5 @@ lazy('chart-month',()=>({grid:{left:30,right:10,top:20,bottom:50},tooltip:{...ba
     {type:'scatter',data:D.months.map((m,i)=>m[1]?null:[i,0]),symbol:'rect',symbolSize:[10,3],itemStyle:{color:RUST},tooltip:{show:false}}]}));
 lazy('chart-rate',()=>({grid:{left:40,right:30,top:30,bottom:40},xAxis:{type:'category',data:['2025全年','2026全年','最近两条'],axisLine:{lineStyle:{color:LINE}},axisLabel:{color:INK}},yAxis:{axisLabel:{color:MUTE,formatter:'{value}%'},splitLine:{lineStyle:{color:LINE,type:'dashed'}}},
   series:[{type:'line',data:[6.65,4.96,1.44],symbolSize:12,lineStyle:{color:RUST,width:3},itemStyle:{color:RUST},label:{show:true,position:'top',formatter:'{c}%',color:INK,fontSize:14,fontFamily:'"Noto Serif SC",serif'},areaStyle:{color:'rgba(168,69,42,.08)'}}]}));
-lazy('chart-peers',()=>{const p=[...D.peers].sort((a,b)=>a[1]-b[1]);return {grid:{left:110,right:70,top:10,bottom:30},tooltip:{...base.tooltip,formatter:q=>{const r=p[q.dataIndex];return `<b>${r[0]}</b><br>粉丝 ${r[1]}万<br>获赞 ${r[2]}万<br>作品 ${r[3]}条`;}},
-  xAxis:{type:'log',min:1,axisLabel:{color:MUTE,formatter:v=>v+'万'},splitLine:{lineStyle:{color:LINE,type:'dashed'}}},yAxis:{type:'category',data:p.map(a=>a[0]),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:INK,fontFamily:'"Noto Serif SC",serif',fontSize:14}},
-  series:[{type:'bar',data:p.map(a=>({value:a[1],itemStyle:{color:a[0].startsWith('吴起')?RUST:INK}})),barWidth:'52%',label:{show:true,position:'right',formatter:q=>q.value+'万',color:INK},animationDelay:i=>i*120}]};});
+
 })();

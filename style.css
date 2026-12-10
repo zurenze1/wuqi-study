@@ -304,3 +304,12 @@ p{margin:0 0 18px}
 #end{background:linear-gradient(rgba(22,18,14,.82),rgba(22,18,14,.92)),url(img/still_7555034556227669290_1.jpg) center/cover}
 @media (max-width:820px){#faces .row img{height:130px}.who-still img{aspect-ratio:16/10}}
 .hero-letter{margin-top:26px;font-family:var(--serif);font-size:17px;line-height:1.8;color:var(--ink);opacity:.85;max-width:26em}
+
+.pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.pc{background:rgba(255,255,255,.28);padding:28px 26px;border-top:2px solid var(--ink)}
+.pc img{width:64px;height:64px;border-radius:50%;object-fit:cover;filter:saturate(.9)}
+.pc h4{font-family:var(--serif);font-size:21px;margin:16px 0 4px}
+.pc-n{font-size:13px;color:#7a6a52;margin:0 0 14px}
+.pc-l{font-size:14px;line-height:1.8;margin:0 0 10px}
+.pc-l span{display:block;font-size:11px;letter-spacing:.2em;color:var(--rust);margin-bottom:2px}
+@media (max-width:900px){.pcs{grid-template-columns:1fr}}
