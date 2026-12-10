@@ -54,6 +54,30 @@ function drone(t,dur){const a=ac();const g=a.createGain();g.gain.setValueAtTime(
 function crackle(t,dur){const a=ac();const n=a.createBufferSource();const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()<.0025?(Math.random()*2-1):0;n.buffer=b;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=1500;const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(1.2,t+.3);g.gain.setValueAtTime(1.2,t+dur-.6);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);n.connect(hp).connect(g).connect(master);n.start(t);}
 
 
+
+/* ---------- 粒子海浪 ---------- */
+const TIDE=(function(){
+  const cv=$('#tide'); if(!cv) return {stop(){}}; const cx=cv.getContext('2d'); let W,H,DPR,run=true,t0=performance.now(),mx=0.5;
+  function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+  size();addEventListener('resize',size);addEventListener('mousemove',e=>{mx=e.clientX/W;});
+  const COLS=W<700?90:170, ROWS=W<700?50:70;
+  function frame(now){ if(!run) return; const t=(now-t0)/1000; cx.clearRect(0,0,W,H);
+    const horizon=H*0.5, fov=H*0.9;
+    for(let r=ROWS-1;r>=0;r--){ const z=1.2+r*0.16; 
+      for(let c=0;c<COLS;c++){ const x=(c/(COLS-1)-.5)*16;
+        const y= Math.sin(x*.55+t*1.1+z*.35)*.5 + Math.sin(z*.9-t*1.4+x*.2)*.42 + Math.sin((x+z)*.3+t*.6+mx*3)*.25;
+        const sx=W/2+x/z*fov*.55, sy=horizon+ (1.6-y)/z*fov*.42;
+        if(sx<-5||sx>W+5||sy>H+5) continue;
+        const near=1-r/ROWS, hi=(y+1)/2;
+        const a=Math.min(1,.08+near*.75)*(.45+hi*.75);
+        const sz=Math.max(.6,2.4/z*1.4);
+        cx.fillStyle= hi>.78? `rgba(226,186,120,${a})` : `rgba(236,226,208,${a*.85})`;
+        cx.fillRect(sx,sy,sz,sz);} }
+    requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  return {stop(){run=false;}};
+})();
+
 /* ---------- 粒子字 ---------- */
 const PT=(function(){
   const cv=$('#ptext'); if(!cv) return {burst(){}};
@@ -66,7 +90,7 @@ const PT=(function(){
     g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
     g.font=`900 ${H*0.6}px ${serif}`;g.fillText('吴起',W/2,H*0.4);
     g.font=`400 ${H*0.12}px ${serif}`;const sub='开 拍 了 ！';g.fillText(sub,W/2,H*0.86);
-    const d=g.getImageData(0,0,W,H).data;const step=W<600?3:4;const old=P;P=[];
+    const d=g.getImageData(0,0,W,H).data;const step=W<600?2:3;const old=P;P=[];
     for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128){const p=old.length?old[P.length%old.length]:null;
       P.push({hx:x,hy:y,x:p?p.x:Math.random()*W,y:p?p.y:(Math.random()<.5?-40:H+40)+Math.random()*80-40,vx:0,vy:0,s:Math.random()*.7+(step*.55),c:Math.random()<.08?'#d9b77a':'rgba(244,234,216,'+(.7+Math.random()*.3)+')'});}}
   }
@@ -100,7 +124,7 @@ function finish(){ if(finish.done) return; finish.done=1;
    .set('#gate',{backgroundColor:'transparent'})
    .to('.bar',{height:0,duration:1.2,ease:'expo.inOut'})
    .set('#gate',{display:'none'}).to('#mute',{opacity:1,duration:.5});
-  try{reel.pause();}catch(e){} clearInterval(tcT);
+  try{reel.pause();}catch(e){} clearInterval(tcT); TIDE.stop();
 }
 $('#gate').addEventListener('click',()=>{
   if(entered){ if(entered===2) finish(); return; } entered=true;

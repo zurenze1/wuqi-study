@@ -359,3 +359,6 @@ p{margin:0 0 18px}
 .g-wait{pointer-events:none}.g-wait #enter{pointer-events:auto}
 
 #gate .vf .cross{opacity:0}
+
+#gate{background:radial-gradient(ellipse at 50% 30%,#221c16 0%,#0d0b09 70%)}
+#tide.g-bg{filter:none;transform:none}
