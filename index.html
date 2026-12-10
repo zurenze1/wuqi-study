@@ -8,41 +8,39 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
+<div id="world" aria-hidden="true"><img src="img/bg6.jpg" alt=""><div class="v-mist w1"></div><div class="v-mist w2"></div><div class="v-mist w3"></div></div>
+
 
 <!-- 进入页 -->
 <div id="gate">
-  <div class="g-photo" aria-hidden="true"><img src="img/gate_photo.jpg" alt=""></div>
-  <div class="g-shade" aria-hidden="true"></div>
-  <div class="g-wait">
-    <p class="g-name">吴起<span>开拍了！</span></p>
-    <p class="g-hint">点击任意处进入 · 建议打开声音</p>
+  <div class="v-out" aria-hidden="true"><img class="v-far" src="img/gate_bg8.jpg" alt=""><img class="v-haze" src="img/gate_bg8.jpg" alt=""><div class="v-mist m1"></div><div class="v-mist m2"></div></div>
+  <div class="v-name"><h1>吴起</h1><p>开拍了！</p></div>
+  <div class="v-frame" aria-hidden="true"></div>
+  <div class="v-door" aria-hidden="true">
+    <div class="v-win"><img src="img/gate_bg8.jpg" alt=""></div>
+    <div class="v-handle"></div>
+    <p class="v-say">上车吧，去看不一样的风景</p>
   </div>
-  <div class="leader">
-    <svg viewBox="0 0 100 100" class="rings"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="33"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/></svg>
-    <div class="sweep"></div><span id="count">3</span><div class="scratch"></div>
-  </div>
-  <div class="flash"></div>
-  <div class="bar top"></div><div class="bar bottom"></div>
+  <p class="v-hint">点击开门 · 建议打开声音</p>
 </div>
-
-
 
 <button id="mute" aria-label="声音">♪</button>
 <nav id="nav">
-  <a href="#who">经历</a><a href="#numbers">账号</a><a href="#map">25条</a><a href="#hit">爆款</a><a href="#audience">观众</a><a href="#good">好在哪</a><a href="#better">可以更好</a><a href="#peers">同行</a><a href="#plan">建议</a>
+  <a href="#who">经历</a><a href="#numbers">账号</a><a href="#map">25条</a><a href="#reel">作品</a><a href="#hit">爆款</a><a href="#audience">观众</a><a href="#good">好在哪</a><a href="#better">可以更好</a><a href="#peers">同行</a><a href="#plan">建议</a>
 </nav>
 <div id="progress"></div>
 
 <main>
 <!-- 首屏 -->
 <section id="hero">
-  <div class="h-photo" aria-hidden="true"><img src="img/hero_main.jpg" alt=""></div>
+  <div class="h-bg" aria-hidden="true"><img src="img/hero_bg4.jpg" alt=""></div>
+  <figure class="h-reel"><video src="clips/hero_work.mp4" muted loop autoplay playsinline></video><figcaption><i></i>他在拍 · 贵州</figcaption></figure>
   <div class="h-beam" aria-hidden="true"></div>
   <header class="h-top">
     <a class="h-logo" href="#hero">吴起</a>
     <span class="h-clock">贵阳 <b id="hclock">--:--</b> (UTC+8)</span>
-    <nav class="h-nav"><a href="#numbers">数字</a><a href="#hit">作品</a><a href="#timeline">经历</a><a href="#plan">建议</a></nav>
-    <a class="h-cta" href="#hit">看片子 ✱</a>
+    <nav class="h-nav"><a href="#numbers">数字</a><a href="#reel">作品</a><a href="#timeline">经历</a><a href="#plan">建议</a></nav>
+    <a class="h-cta" href="#reel">看片子 ✱</a>
   </header>
   <div class="h-left">
     <p class="h-kicker">贵州 · 纪录片导演 · 2024—2026</p>
@@ -74,7 +72,7 @@
 
 <section id="timeline">
   <div class="tl-track">
-    <div class="tl-intro"><span class="no">01·1</span><h3>走过的路</h3><p>往下滑，往右走</p></div>
+    <div class="tl-intro"><span class="no">01·1</span><h3>走过的路</h3><p>一路往下看</p></div>
     <div class="tl-item"><b>2015年前后</b><p>大学毕业，北上做纪录片</p></div>
     <div class="tl-item"><b>2024.02</b><p>《来龙去脉》在CCTV-1、CCTV-9首播</p></div>
     <div class="tl-item"><b>2024.08</b><p>注册抖音「吴起 开拍了！」</p></div>
@@ -129,6 +127,25 @@
   <p class="intro reveal">每个圆点是一条片子，越大赞越多。鼠标放上去，能看到标题和数据。</p>
   <div id="chart-star" class="chart tall"></div>
   <p class="reveal">大部分片子在1万到4万赞之间，隔几个月冒出一个大点。中间那条虚线是中位数，2.5万赞。平均数是5.1万，被几个大点拉上去的。</p>
+</section>
+
+<section id="reel">
+  <div class="rl-top"><span><b>作品</b> / 25 条 · 按点赞排序</span><span class="rl-hint">点标题切换 · 点画面看原片</span></div>
+  <div class="rl-grid">
+    <div class="rl-vl a"></div><div class="rl-vl b"></div><div class="rl-hl mid"></div>
+    <div class="rl-listwrap"><span class="rl-mark"></span><div class="rl-list" id="rlList"></div></div>
+    <div class="rl-frame" id="rlFrame" title="点开看原片">
+      <div class="rl-tc"><span>00:00</span><span id="rlT1">01:00</span><span id="rlT2">02:00</span><span id="rlDur">02:39</span></div>
+      <div class="rl-ruler" id="rlRuler"></div>
+      <div class="rl-bx"></div><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+      <div class="rl-vids"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>
+      <span class="rl-rec" id="rlRec">PLAY</span>
+      <div class="rl-play"><i id="rlBar"></i></div>
+    </div>
+    <div class="rl-info" id="rlInfo"></div>
+  </div>
+  <div class="rl-nav"><button id="rlPrev" aria-label="上一条">↑</button><button id="rlNext" aria-label="下一条">↓</button></div>
+  <div class="rl-bot"><span>吴起 开拍了！</span><span>2025.02 — 2026.11</span></div>
 </section>
 
 <section id="hit" class="sec">

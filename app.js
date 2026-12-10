@@ -55,53 +55,46 @@ function crackle(t,dur){const a=ac();const n=a.createBufferSource();const b=a.cr
 
 
 
-gsap.fromTo('#gate .g-photo img',{scale:1.18,opacity:0},{scale:1.06,opacity:1,duration:3.2,ease:'expo.out'});
-const GDRIFT=gsap.to('#gate .g-photo img',{scale:1.0,yPercent:-1.5,duration:14,ease:'sine.inOut',delay:3.2,yoyo:true,repeat:-1});
-gsap.from('.g-name',{opacity:0,y:24,duration:1.4,delay:.8,ease:'expo.out'});
-gsap.from('.g-hint',{opacity:0,duration:1.2,delay:1.6});
-
-
-
-
+gsap.from('.v-say,.v-hint',{opacity:0,y:10,duration:1.2,delay:.4,stagger:.3});
+function slideDoor(t){const a=ac();
+  // 门把手咔哒
+  const n=a.createBufferSource();n.buffer=noiseBuf(.05);const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=a.createGain();env(g,t,.9,.001,.035);n.connect(hp).connect(g).connect(master);n.start(t);
+  // 滑轨滚动
+  const r=a.createBufferSource();r.buffer=noiseBuf(1.2);const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(320,t+.12);bp.frequency.linearRampToValueAtTime(620,t+.9);const am=a.createGain();am.gain.value=.75;const lfo=a.createOscillator();lfo.frequency.value=38;const lg=a.createGain();lg.gain.value=.25;lfo.connect(lg).connect(am.gain);const g2=a.createGain();g2.gain.setValueAtTime(0.0001,t+.12);g2.gain.exponentialRampToValueAtTime(.9,t+.25);g2.gain.setValueAtTime(.9,t+.85);g2.gain.exponentialRampToValueAtTime(0.0001,t+1.05);r.connect(bp).connect(am).connect(g2).connect(master);r.start(t+.12);lfo.start(t+.12);lfo.stop(t+1.2);
+  // 到头咚一声
+  const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(110,t+1.02);o.frequency.exponentialRampToValueAtTime(48,t+1.3);const g3=a.createGain();env(g3,t+1.02,1.1,.003,.35);o.connect(g3).connect(master);o.start(t+1.02);o.stop(t+1.5);
+  const k=a.createBufferSource();k.buffer=noiseBuf(.2);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g4=a.createGain();env(g4,t+1.02,.9,.002,.12);k.connect(lp).connect(g4).connect(master);k.start(t+1.02);
+  // 门外的风
+  const w=a.createBufferSource();w.buffer=noiseBuf(4.5);const wl=a.createBiquadFilter();wl.type='lowpass';wl.frequency.setValueAtTime(500,t+.3);wl.frequency.linearRampToValueAtTime(900,t+2.5);const g5=a.createGain();g5.gain.setValueAtTime(0.0001,t+.3);g5.gain.exponentialRampToValueAtTime(.22,t+1.3);g5.gain.exponentialRampToValueAtTime(0.0001,t+4.4);w.connect(wl).connect(g5).connect(master);w.start(t+.3);}
 let entered=false;
 if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
 function finish(){ if(finish.done) return; finish.done=1;
   document.body.classList.remove('locked');heroIn();
-  gsap.timeline().set('.bar',{height:'50vh'})
-   .set(['.g-photo','.g-shade','.leader'],{opacity:0})
-   .set('#gate',{backgroundColor:'transparent'})
-   .to('.bar',{height:0,duration:1.2,ease:'expo.inOut'})
-   .set('#gate',{display:'none'}).to('#mute',{opacity:1,duration:.5});
-  GDRIFT.kill();
+  gsap.to('#gate',{opacity:0,duration:.9,ease:'power2.inOut',onComplete:()=>{$('#gate').style.display='none';}});
+  gsap.to('#mute',{opacity:1,duration:.5,delay:.6});
 }
-$('#gate').addEventListener('click',e=>{
+$('#gate').addEventListener('click',()=>{
   if(entered) return; entered=true;
-  const a=ac(); bus(); a.resume(); const t=a.currentTime+.5;
-  projector(t,1.5); [0,.5,1].forEach(k=>beep1k(t+k));
-  shutter(t+1.5); boom(t+1.53); loadPiano();
-  const sw={a:0}; const tl=gsap.timeline();
-  GDRIFT.pause();
-  tl.to('.g-wait',{opacity:0,duration:.4,ease:'power2.in'},0.1)
-    .to('#gate .g-photo img',{scale:1.45,transformOrigin:'41% 50%',duration:.5,ease:'power3.in'},0)
-    .set('.leader',{display:'flex'},0.5)
-    .to('.leader',{opacity:.9,duration:.05,yoyo:true,repeat:29,ease:'none'},0.5);
-  [3,2,1].forEach((n,k)=>{
-    tl.call(()=>{$('#count').textContent=n;sw.a=0;},null,0.5+k*.5)
-      .to(sw,{a:360,duration:.5,ease:'none',onUpdate:()=>$('.leader .sweep').style.setProperty('--a',sw.a+'deg')},0.5+k*.5)
-      .fromTo('#count',{scale:1.25},{scale:1,duration:.25,ease:'power3.out'},0.5+k*.5);
-  });
-  tl.set('.leader',{display:'none'},2.0)
-    .to('.flash',{opacity:.6,duration:.04},2.0).to('.flash',{opacity:0,duration:.6,ease:'power2.out'})
-    .call(finish,null,2.0);
+  const a=ac(); bus(); a.resume(); slideDoor(a.currentTime+.05); loadPiano();
+  const tl=gsap.timeline();
+  tl.to('.v-hint',{opacity:0,duration:.3},0)
+    .to('.v-door',{xPercent:3,duration:.12,ease:'power2.out'},.05)
+    .to('.v-door',{xPercent:100,duration:.95,ease:'power2.inOut'},.2)
+    .to('.v-far',{scale:1,duration:4,ease:'power2.out'},.2)
+    .to('.v-haze',{xPercent:-6,duration:4.5,ease:'none'},.2)
+    .to('.v-name',{opacity:1,duration:1.1,ease:'power2.out'},1.15)
+    .fromTo('.v-name h1',{letterSpacing:'.32em'},{letterSpacing:'.18em',duration:1.8,ease:'expo.out'},1.15)
+    .to('.v-frame',{scale:1.25,opacity:0,duration:1.1,ease:'power2.in'},2.6)
+    .call(finish,null,3.3);
 });
-
+if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
 
 if(location.search.includes('shot')){document.body.classList.remove('locked');$('#gate').style.display='none';document.head.insertAdjacentHTML('beforeend','<style>.reveal,.card{opacity:1!important;transform:none!important}#timeline{height:auto}#hero{height:900px!important}#end{min-height:900px!important}.tl-track{flex-wrap:wrap;width:auto;padding:60px 8vw;gap:30px}</style>');}
 /* ---------- 首屏胶片 ---------- */
 const order=[...W].sort((a,b)=>b.like-a.like);
 
 function heroIn(){
-  gsap.fromTo('#hero .h-photo img',{scale:1.12,opacity:0},{scale:1,opacity:1,duration:2.4,ease:'expo.out'});
+  gsap.fromTo('#hero .h-bg img',{scale:1.15},{scale:1.02,duration:3,ease:'expo.out'});gsap.from('#hero .h-reel',{opacity:0,y:40,duration:1.3,delay:.6,ease:'expo.out'});gsap.to('#hero .h-bg img',{scale:1.08,duration:16,yoyo:true,repeat:-1,ease:'sine.inOut',delay:3});
   gsap.fromTo('#hero .h-beam',{opacity:0,xPercent:-20},{opacity:1,xPercent:0,duration:2.6,ease:'power2.out',delay:.3});
   gsap.from('.h-title .hl>span',{yPercent:110,duration:1.2,stagger:.14,ease:'expo.out',delay:.35});
   gsap.from('.h-kicker,.h-sub,.h-tags span,.h-year',{opacity:0,y:16,duration:.9,stagger:.06,delay:.7,ease:'power3.out'});
@@ -128,7 +121,7 @@ $$('[data-n]').forEach(el=>{
 });
 // 时间线横向
 const track=$('.tl-track');
-const tlAnim=location.search.includes('shot')?null:gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#timeline',start:'top top',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.8,invalidateOnRefresh:true,onEnter:whoosh}});
+const tlAnim=null&&gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#timeline',start:'top top',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.8,invalidateOnRefresh:true,onEnter:whoosh}});
 if(tlAnim)$$('.tl-item').forEach(el=>gsap.from(el,{opacity:.15,y:30,duration:.6,scrollTrigger:{trigger:el,containerAnimation:tlAnim,start:'left 85%'}}));
 // 动画类
 ['.redo','.issue'].forEach(s=>$$(s).forEach(el=>ScrollTrigger.create({trigger:el,start:'top 75%',once:true,onEnter:()=>el.classList.add('in')})));
@@ -155,7 +148,7 @@ const base={textStyle:{fontFamily:FONT,color:INK},animationDuration:1600,animati
 const charts={};
 function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;return;}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;if(id==='chart-star')starNotes(c);}});}
 const SCALE=[0,2,4,7,9];
-function starNotes(c){let last=null;c.on('mouseover',p=>{if(!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);});c.on('mouseout',()=>{last=null;});}
+function starNotes(c){let last=null;c.on('mouseover',p=>{if(!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);});c.on('mouseout',()=>{last=null;});c.on('click',p=>{if(p.data&&p.data.w)window.open('https://www.douyin.com/video/'+p.data.w.id,'_blank','noopener');});}
 addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
 
 lazy('chart-star',()=>{
@@ -181,4 +174,53 @@ lazy('chart-month',()=>({grid:{left:30,right:10,top:20,bottom:50},tooltip:{...ba
 lazy('chart-rate',()=>({grid:{left:40,right:30,top:30,bottom:40},xAxis:{type:'category',data:['2025全年','2026全年','最近两条'],axisLine:{lineStyle:{color:LINE}},axisLabel:{color:INK}},yAxis:{axisLabel:{color:MUTE,formatter:'{value}%'},splitLine:{lineStyle:{color:LINE,type:'dashed'}}},
   series:[{type:'line',data:[6.65,4.96,1.44],symbolSize:12,lineStyle:{color:RUST,width:3},itemStyle:{color:RUST},label:{show:true,position:'top',formatter:'{c}%',color:INK,fontSize:14,fontFamily:'"Noto Serif SC",serif'},areaStyle:{color:'rgba(168,69,42,.08)'}}]}));
 
+})();
+
+document.addEventListener('pointerdown',()=>{try{ac();AC.resume();loadPiano();}catch(e){}},{once:true});
+
+/* 云海底随滚动慢慢推 */
+try{gsap.to('#world img',{yPercent:-5,scale:1.06,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1.5}});}catch(e){}
+
+/* ===== 作品滚轮：自动一条条播，点标题切换，点画面开原片 ===== */
+(function(){
+ const R=document.getElementById('reel'); if(!R||!window.D) return;
+ const W=[...D.works].sort((a,b)=>b.like-a.like);
+ const fmt=n=>n==null?'—':n>=10000?(n/10000).toFixed(n>=1e6?0:1).replace(/\.0$/,'')+'万':String(n);
+ const clean=t=>t.replace(/【.*?】/g,'').split(/[？?]\s/)[0].trim();
+ const list=document.getElementById('rlList'), info=document.getElementById('rlInfo');
+ list.innerHTML=W.map((w,i)=>`<p data-i="${i}"><i>${String(i+1).padStart(2,'0')}</i><span>${clean(w.title)}</span></p>`).join('');
+ const P=[...list.children];
+ const ruler=document.getElementById('rlRuler'); ruler.innerHTML='<span></span>'.repeat(41); const ticks=[...ruler.children];
+ const vids=[...R.querySelectorAll('.rl-vids video')]; let cur=-1, vi=0, timer=null, inView=false;
+ const sec=s=>{const [m,x]=s.split(':').map(Number);return m*60+x;}, mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.round(t%60)).padStart(2,'0');
+ function go(i,instant){
+  i=(i+W.length)%W.length; if(i===cur) return; cur=i; const w=W[i];
+  const rowH=P[0].offsetHeight, wrapH=list.parentNode.offsetHeight;
+  gsap.to(list,{y:wrapH/2-rowH*(i+.5),duration:instant?0:.9,ease:'expo.out'});
+  P.forEach((p,k)=>{const d=Math.abs(k-i);p.className=d===0?'on':d===1?'n1':d===2?'n2':'';});
+  const nv=vids[vi=1-vi], ov=vids[1-vi];
+  nv.src='clips/wheel/'+w.id+'.mp4'; nv.poster='clips/wheel/'+w.id+'.jpg'; nv.currentTime=0;
+  if(inView) nv.play().catch(()=>{});
+  gsap.fromTo(nv,{opacity:0,scale:1.06},{opacity:1,scale:1,duration:instant?0:.8,ease:'power2.out'});
+  gsap.to(ov,{opacity:0,duration:instant?0:.8,onComplete:()=>{ov.pause();}});
+  const D2=sec(w.dur); document.getElementById('rlDur').textContent=w.dur;
+  document.getElementById('rlT1').textContent=mmss(D2/3); document.getElementById('rlT2').textContent=mmss(D2*2/3);
+  info.innerHTML=`<div class="no">NO.${String(i+1).padStart(2,'0')} · ${w.col||'独立单集'}</div><h2>${clean(w.title)}</h2>
+  <dl><dt>点赞</dt><dd class="big">${fmt(w.like)}</dd><dt>播放</dt><dd>${fmt(w.play)}</dd><dt>转发</dt><dd>${fmt(w.share)}</dd><dt>时长</dt><dd>${w.dur}</dd><dt>发布</dt><dd>${w.date.replace(/-/g,'.')}</dd></dl>
+  <a class="go" href="https://www.douyin.com/video/${w.id}" target="_blank" rel="noopener">看原片 ↗</a>`;
+  if(!instant) gsap.from(info.children,{y:14,opacity:0,duration:.6,stagger:.06,ease:'power2.out'});
+  try{ if(!instant && typeof AC!=='undefined' && AC && AC.state==='running') tick(AC.currentTime); }catch(e){}
+ }
+ vids.forEach(v=>{
+  v.addEventListener('timeupdate',()=>{ if(v!==vids[vi]) return; const r=v.duration?v.currentTime/v.duration:0;
+   document.getElementById('rlBar').style.width=(r*100)+'%'; const n=Math.round(r*40); ticks.forEach((t,k)=>t.classList.toggle('lit',k<=n));
+   document.getElementById('rlRec').textContent='PLAY 00:0'+Math.floor(v.currentTime); });
+  v.addEventListener('ended',()=>{ if(v===vids[vi] && inView) go(cur+1); });
+ });
+ P.forEach(p=>p.addEventListener('click',()=>go(+p.dataset.i)));
+ document.getElementById('rlPrev').onclick=()=>go(cur-1); document.getElementById('rlNext').onclick=()=>go(cur+1);
+ document.getElementById('rlFrame').addEventListener('click',()=>window.open('https://www.douyin.com/video/'+W[cur].id,'_blank','noopener'));
+ new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting; const v=vids[vi]; if(inView) v.play().catch(()=>{}); else v.pause();}),{threshold:.35}).observe(R);
+ go(0,true);
+ window.addEventListener('resize',()=>{const c=cur;cur=-1;go(c,true);});
 })();
