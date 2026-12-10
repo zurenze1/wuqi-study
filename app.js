@@ -25,6 +25,16 @@ function projector(t,dur){ const a=ac();
 }
 function tick(t){const a=ac();let o=a.createOscillator();o.type='triangle';o.frequency.value=880;let g=a.createGain();env(g,t,.18,.002,.06);o.connect(g).connect(master);o.start(t);o.stop(t+.1);}
 function beep(t){const a=ac();[0,.13].forEach(d=>{let o=a.createOscillator();o.type='sine';o.frequency.value=2350;let g=a.createGain();g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.005);g.gain.setValueAtTime(.22,t+d+.06);g.gain.exponentialRampToValueAtTime(0.0001,t+d+.08);o.connect(g).connect(master);o.start(t+d);o.stop(t+d+.1);});}
+function powerOn(t){const a=ac();
+  // 继电器咔哒
+  let n=a.createBufferSource();n.buffer=noiseBuf(.03);let hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=3000;let g=a.createGain();env(g,t,.6,.001,.025);n.connect(hp).connect(g).connect(master);n.start(t);
+  // 电机上升的嗡声
+  let o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(160,t+.03);o.frequency.exponentialRampToValueAtTime(1300,t+.42);let lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;let g2=a.createGain();g2.gain.setValueAtTime(0.0001,t+.03);g2.gain.exponentialRampToValueAtTime(.09,t+.12);g2.gain.exponentialRampToValueAtTime(0.0001,t+.48);o.connect(lp).connect(g2).connect(master);o.start(t+.03);o.stop(t+.5);
+  beep(t+.5);}
+const PIANO={},PN=['C3','C4','C5','C6'];
+function loadPiano(){if(PIANO.loading)return;PIANO.loading=1;const a=ac();PN.forEach(n=>fetch('audio/piano_'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(buf=>PIANO[n]=buf).catch(()=>{}));}
+function piano(midi){if(!AC||muted)return;const a=AC;const base=[48,60,72,84];let k=0;base.forEach((m,i)=>{if(Math.abs(midi-m)<Math.abs(midi-base[k]))k=i;});const buf=PIANO[PN[k]];if(!buf)return;
+  const s=a.createBufferSource();s.buffer=buf;s.playbackRate.value=Math.pow(2,(midi-base[k])/12);const g=a.createGain();const t=a.currentTime;g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);s.connect(g).connect(master);s.start(t);s.stop(t+2.7);}
 function whoosh(){ if(!AC||muted) return; const a=AC,t=a.currentTime; let n=a.createBufferSource();n.buffer=noiseBuf(.6);let bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(2200,t+.45);let g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.2);g.gain.exponentialRampToValueAtTime(0.0001,t+.55);n.connect(bp).connect(g).connect(master);n.start(t);}
 $('#mute').onclick=()=>{muted=!muted;$('#mute').classList.toggle('off',muted);if(master)master.gain.value=muted?0:.9;};
 
@@ -36,11 +46,12 @@ gsap.timeline({delay:.3})
   .to('.g-title span',{yPercent:0,opacity:1,stagger:.18,duration:1.1,ease:'expo.out'},'-=.8')
   .from('.g-sub',{opacity:0,y:14,duration:.8},'-=.5')
   .from('.g-line',{opacity:0,duration:.8},'-=.3')
-  .from('#enter,.g-hint',{opacity:0,y:10,duration:.7,stagger:.1},'-=.3');
+  .fromTo('#enter,.g-hint',{opacity:0,y:10},{opacity:1,y:0,duration:.7,stagger:.1},'-=.3');
+setTimeout(()=>gsap.set('#enter,.g-hint',{opacity:1,y:0}),4500);
 
 $('#enter').addEventListener('click',()=>{
   const a=ac(); a.resume(); const t=a.currentTime+.05;
-  door(t); projector(t+.55,1.9); [0,.6,1.2].forEach(d=>tick(t+.6+d)); beep(t+2.45);
+  door(t); projector(t+.55,1.9); [0,.6,1.2].forEach(d=>tick(t+.6+d)); powerOn(t+2.2); loadPiano();
   const tl=gsap.timeline();
   tl.to('#gate .gate-in',{opacity:0,scale:.96,duration:.45,ease:'power2.in'})
     .set('.leader',{display:'flex'})
@@ -115,7 +126,9 @@ ScrollTrigger.create({trigger:hearts,start:'top 80%',once:true,onEnter:()=>gsap.
 const FONT='"Noto Sans SC","PingFang SC",sans-serif', INK='#1d1a17', MUTE='#8d8376', RUST='#a8452a', LINE='#d5cab9';
 const base={textStyle:{fontFamily:FONT,color:INK},animationDuration:1600,animationEasing:'cubicOut',grid:{left:50,right:20,top:20,bottom:40},tooltip:{backgroundColor:'#1d1a17',borderWidth:0,textStyle:{color:'#f2ede4',fontFamily:FONT}}};
 const charts={};
-function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;return;}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;}});}
+function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;return;}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;if(id==='chart-star')starNotes(c);}});}
+const SCALE=[0,2,4,7,9];
+function starNotes(c){let last=null;c.on('mouseover',p=>{if(!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);});c.on('mouseout',()=>{last=null;});}
 addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
 
 lazy('chart-star',()=>{
