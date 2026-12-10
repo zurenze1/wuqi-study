@@ -49,7 +49,8 @@ gsap.timeline({delay:.3})
   .fromTo('#enter,.g-hint',{opacity:0,y:10},{opacity:1,y:0,duration:.7,stagger:.1},'-=.3');
 setTimeout(()=>gsap.set('#enter,.g-hint',{opacity:1,y:0}),4500);
 
-$('#enter').addEventListener('click',()=>{
+let entered=false;
+$('#gate').addEventListener('click',()=>{ if(entered) return; entered=true;
   const a=ac(); a.resume(); const t=a.currentTime+.05;
   door(t); projector(t+.55,1.9); [0,.6,1.2].forEach(d=>tick(t+.6+d)); powerOn(t+2.2); loadPiano();
   const tl=gsap.timeline();
