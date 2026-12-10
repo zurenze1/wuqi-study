@@ -354,3 +354,8 @@ p{margin:0 0 18px}
 
 #quotes:before{display:none}
 #quotes .q-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;pointer-events:none}
+
+#ptext{display:block;width:min(92vw,980px);height:min(46vw,420px);margin:0 auto 26px}
+.g-wait{pointer-events:none}.g-wait #enter{pointer-events:auto}
+
+#gate .vf .cross{opacity:0}
