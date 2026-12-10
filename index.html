@@ -11,18 +11,11 @@
 
 <!-- 进入页 -->
 <div id="gate">
-  <canvas id="tide" class="g-bg" aria-hidden="true"></canvas>
-  <div class="grain"></div>
-  <div class="vf" aria-hidden="true">
-    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-    <div class="vf-top"><span class="rec"><b></b>REC</span><span id="tc">00:00:00:00</span><span>4K · 25P</span></div>
-    <div class="vf-bot"><span>ISO 800</span><span>F2.8</span><span>1/50</span><span>贵州</span></div>
-    <div class="cross"></div>
-  </div>
+  <div class="g-photo" aria-hidden="true"><img src="img/gate_photo.jpg" alt=""></div>
+  <div class="g-shade" aria-hidden="true"></div>
   <div class="g-wait">
-    <canvas id="ptext" aria-label="吴起 开拍了！"></canvas>
-    <button id="enter"><i></i>开 拍</button>
-    <p class="g-hint">点击任意处 · 建议打开声音</p>
+    <p class="g-name">吴起<span>开拍了！</span></p>
+    <p class="g-hint">点击任意处进入 · 建议打开声音</p>
   </div>
   <div class="leader">
     <svg viewBox="0 0 100 100" class="rings"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="33"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/></svg>
@@ -43,15 +36,25 @@
 <main>
 <!-- 首屏 -->
 <section id="hero">
-  <div class="strip-wrap" aria-hidden="true"><div class="strip s1"></div><div class="strip s2"></div><div class="strip s3"></div></div>
-  <div class="hero-in">
-    <div class="eyebrow">纪录片导演</div>
-    <h2 class="hero-name">吴起</h2>
-    <p class="hero-line">北京十年，扛着摄像机跑遍中国。<br>三十岁回到贵阳，自己开拍。</p>
-    <p class="hero-letter">吴导，这是我把你的25条片子看完以后，整理出来的东西。</p>
-    
+  <div class="h-photo" aria-hidden="true"><img src="img/hero_main.jpg" alt=""></div>
+  <div class="h-beam" aria-hidden="true"></div>
+  <header class="h-top">
+    <a class="h-logo" href="#hero">吴起</a>
+    <span class="h-clock">贵阳 <b id="hclock">--:--</b> (UTC+8)</span>
+    <nav class="h-nav"><a href="#numbers">数字</a><a href="#hit">作品</a><a href="#timeline">经历</a><a href="#plan">建议</a></nav>
+    <a class="h-cta" href="#hit">看片子 ✱</a>
+  </header>
+  <div class="h-left">
+    <p class="h-kicker">贵州 · 纪录片导演 · 2024—2026</p>
+    <h2 class="h-title"><span class="hl"><span>吴起，把镜头</span></span><span class="hl"><span>对准<em>边缘</em>。</span></span></h2>
+    <p class="h-sub">在北京拍了十年纪录片，回到贵州，自己开拍。</p>
+    <div class="h-tags"><span>人物纪实</span><span>央视《来龙去脉》</span><span>CCTV-9《集市人间》</span><span>抖音 吴起 开拍了！</span><span>让边缘成为焦点</span></div>
   </div>
-  <div class="scroll-cue"><span></span>往下看</div>
+  <div class="h-year">/ 2026 /</div>
+  <a class="h-card" href="#hit">
+    <img src="img/7703575801425300779.jpg" alt="">
+    <div><p class="h-live"><i></i>最新一条</p><b>他们值得登上央视！</b><span>播放 1087 万 · 2026.11</span></div>
+  </a>
 </section>
 
 <!-- 这个人 -->
