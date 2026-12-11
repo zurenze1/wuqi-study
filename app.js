@@ -32,9 +32,11 @@ function powerOn(t){const a=ac();
   let o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(160,t+.03);o.frequency.exponentialRampToValueAtTime(1300,t+.42);let lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;let g2=a.createGain();g2.gain.setValueAtTime(0.0001,t+.03);g2.gain.exponentialRampToValueAtTime(.09,t+.12);g2.gain.exponentialRampToValueAtTime(0.0001,t+.48);o.connect(lp).connect(g2).connect(master);o.start(t+.03);o.stop(t+.5);
   beep(t+.5);}
 const PIANO={},PN=['C3','C4','C5','C6'];
-function loadPiano(){if(PIANO.loading)return;PIANO.loading=1;const a=ac();PN.forEach(n=>fetch('audio/piano_'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(buf=>PIANO[n]=buf).catch(()=>{}));}
-function piano(midi){if(!AC||muted)return;const a=AC;const base=[48,60,72,84];let k=0;base.forEach((m,i)=>{if(Math.abs(midi-m)<Math.abs(midi-base[k]))k=i;});const buf=PIANO[PN[k]];if(!buf)return;
-  const s=a.createBufferSource();s.buffer=buf;s.playbackRate.value=Math.pow(2,(midi-base[k])/12);const g=a.createGain();const t=a.currentTime;g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);s.connect(g).connect(master);s.start(t);s.stop(t+2.7);}
+const PRAW={};PN.forEach(n=>{PRAW[n]=fetch('audio/piano_'+n+'.mp3').then(r=>r.arrayBuffer()).catch(()=>null);});
+function loadPiano(){if(PIANO.loading||!AC)return;PIANO.loading=1;PN.forEach(n=>PRAW[n].then(b=>b&&AC.decodeAudioData(b.slice(0))).then(buf=>{if(buf)PIANO[n]=buf;}).catch(()=>{}));}
+function piano(midi){if(muted)return;try{ac();bus();if(AC.state!=='running')AC.resume();loadPiano();}catch(e){return;}const a=AC;const base=[48,60,72,84];let k=0;base.forEach((m,i)=>{if(Math.abs(midi-m)<Math.abs(midi-base[k]))k=i;});const buf=PIANO[PN[k]];const t=a.currentTime+.01;
+  if(!buf){const f=440*Math.pow(2,(midi-69)/12);[[1,'triangle',.32],[2,'sine',.12],[3,'sine',.05]].forEach(([m,ty,v])=>{const o=a.createOscillator();o.type=ty;o.frequency.value=f*m;const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);o.connect(g).connect(master);o.start(t);o.stop(t+1.7);});return;}
+  const s=a.createBufferSource();s.buffer=buf;s.playbackRate.value=Math.pow(2,(midi-base[k])/12);const g=a.createGain();g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);s.connect(g).connect(master);s.start(t);s.stop(t+2.7);}
 function whoosh(){ if(!AC||muted) return; const a=AC,t=a.currentTime; let n=a.createBufferSource();n.buffer=noiseBuf(.6);let bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(2200,t+.45);let g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.2);g.gain.exponentialRampToValueAtTime(0.0001,t+.55);n.connect(bp).connect(g).connect(master);n.start(t);}
 $('#mute').onclick=()=>{muted=!muted;$('#mute').classList.toggle('off',muted);if(master)master.gain.value=muted?0:.9;};
 
@@ -78,13 +80,19 @@ $('#gate').addEventListener('click',()=>{
   const a=ac(); bus(); a.resume(); slideDoor(a.currentTime+.05); loadPiano();
   const out=$('#gOut'); try{out.play();}catch(e){}
   const tl=gsap.timeline();
-  tl.to(['.v-hint','.v-say','.g-vf'],{opacity:0,duration:.5,ease:'power1.out'},0)
-    .to('.g-door',{xPercent:101,duration:1.6,ease:'power2.inOut'},.12)
-    .to('.g-door video',{xPercent:-8,duration:1.6,ease:'power2.inOut'},.12)
-    .to('.g-out video',{scale:1,duration:4.6,ease:'power2.out'},.12)
-    .to('.v-name',{opacity:1,duration:1.4,ease:'power2.out'},1.35)
-    .fromTo('.v-name h1',{letterSpacing:'.3em'},{letterSpacing:'.18em',duration:2,ease:'expo.out'},1.35)
-    .call(finish,null,3.9);
+  gsap.set('.g-out video',{scale:1.3,filter:'brightness(1.7) blur(12px)'});
+  tl.to(['.v-hint','.v-say','.g-vf'],{opacity:0,duration:.6,ease:'power1.out'},0)
+    .to('.g-door video',{scale:1.05,duration:.7,ease:'power2.inOut'},0)
+    .to('.g-door',{xPercent:101,duration:1.9,ease:'expo.inOut'},.28)
+    .to('.g-door video',{xPercent:-14,duration:1.9,ease:'expo.inOut'},.28)
+    .fromTo('.g-door video',{filter:'blur(0px)'},{filter:'blur(4px)',duration:.7,ease:'power2.in',yoyo:true,repeat:1},.5)
+    .to('.g-light',{opacity:1,duration:.8,ease:'power2.out'},.6)
+    .to('.g-light',{opacity:0,duration:1.8,ease:'power2.inOut'},1.4)
+    .to('.g-out video',{scale:1.04,filter:'brightness(1) blur(0px)',duration:3.4,ease:'power3.out'},.5)
+    .to('.v-name',{opacity:1,duration:1.5,ease:'power2.out'},1.8)
+    .fromTo('.v-name h1',{letterSpacing:'.3em'},{letterSpacing:'.18em',duration:2.2,ease:'expo.out'},1.8)
+    .call(()=>{gsap.to('.g-out video',{scale:1.12,duration:1.8,ease:'power1.in'});gsap.to('.v-name',{y:-24,duration:1.6,ease:'power1.in'});},null,4.2)
+    .call(finish,null,4.4);
 });
 if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
 
@@ -147,17 +155,20 @@ const base={textStyle:{fontFamily:FONT,color:INK},animationDuration:1600,animati
 const charts={};
 function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;return;}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;if(id==='chart-star')starNotes(c);}});}
 const SCALE=[0,2,4,7,9];
-function starNotes(c){let last=null;c.on('mouseover',p=>{if(!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);});c.on('mouseout',()=>{last=null;});c.on('click',p=>{if(p.data&&p.data.w)window.open('https://www.douyin.com/video/'+p.data.w.id,'_blank','noopener');});}
+function starNotes(c){let last=null,tapped=null;const touch=matchMedia('(hover: none)').matches;const note=p=>{const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);};
+  c.on('mouseover',p=>{if(touch||!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;note(p);});c.on('mouseout',()=>{last=null;});
+  c.on('click',p=>{if(!p.data||!p.data.w)return;if(touch&&tapped!==p.dataIndex){tapped=p.dataIndex;note(p);return;}window.open('https://www.douyin.com/video/'+p.data.w.id,'_blank','noopener');});}
 addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
 
 lazy('chart-star',()=>{
   const top=new Set(order.slice(0,5).map(w=>w.id));
-  return {grid:{left:60,right:110,top:50,bottom:50},
-  tooltip:{...base.tooltip,formatter:p=>{const w=p.data.w;return `<b style="font-size:14px">${w.title}</b><br>${w.date}<br>点赞 ${w.like.toLocaleString()}${w.play?'<br>播放 '+fmt(w.play):''}`;}},
-  xAxis:{type:'time',axisLine:{lineStyle:{color:'#3a4554'}},axisLabel:{color:'#8f9aa8',formatter:'{yyyy}.{MM}'},splitLine:{show:false}},
+  const sm=innerWidth<700;
+  return {grid:sm?{left:44,right:16,top:40,bottom:40}:{left:60,right:110,top:50,bottom:50},
+  tooltip:{...base.tooltip,formatter:p=>{const w=p.data.w;return `<b style="font-size:14px">${w.title}</b><br>${w.date}<br>点赞 ${w.like.toLocaleString()}${w.play?'<br>播放 '+fmt(w.play):''}<br><span style="color:#e3b46a">${matchMedia('(hover: none)').matches?'再点一次看原片 ↗':'点击看原片 ↗'}</span>`;}},
+  xAxis:{type:'time',axisLine:{lineStyle:{color:'#3a4554'}},axisLabel:{color:'#8f9aa8',formatter:sm?'{yy}.{MM}':'{yyyy}.{MM}',hideOverlap:true,fontSize:sm?10:12},splitNumber:sm?4:8,splitLine:{show:false}},
   yAxis:{type:'log',name:'点赞',nameTextStyle:{color:'#8f9aa8'},axisLine:{show:false},axisLabel:{color:'#8f9aa8',formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#26303d',type:'dashed'}},min:1000,max:600000},
-  series:[{type:'scatter',data:W.map(w=>({value:[w.date,w.like],w,symbolSize:Math.max(10,Math.sqrt(w.like)/5.2),itemStyle:{color:top.has(w.id)?'#f0a35e':'rgba(232,226,214,.75)',shadowBlur:top.has(w.id)?28:10,shadowColor:top.has(w.id)?'rgba(240,163,94,.9)':'rgba(255,255,255,.5)'},label:{show:top.has(w.id),position:'top',formatter:()=>w.title.length>12?w.title.slice(0,12)+'…':w.title,color:'#f3e6d0',fontFamily:'"Noto Serif SC",serif',fontSize:12}})),
-    markLine:{silent:true,symbol:'none',lineStyle:{color:'#e3b46a',type:'dashed'},label:{formatter:'中位数 2.5万',color:'#e3b46a'},data:[{yAxis:25018}]},
+  series:[{type:'scatter',data:W.map(w=>({value:[w.date,w.like],w,symbolSize:sm?Math.max(7,Math.sqrt(w.like)/11):Math.max(10,Math.sqrt(w.like)/5.2),itemStyle:{color:top.has(w.id)?'#f0a35e':'rgba(232,226,214,.75)',shadowBlur:top.has(w.id)?28:10,shadowColor:top.has(w.id)?'rgba(240,163,94,.9)':'rgba(255,255,255,.5)'},label:{show:!sm&&top.has(w.id),position:'top',formatter:()=>w.title.length>12?w.title.slice(0,12)+'…':w.title,color:'#f3e6d0',fontFamily:'"Noto Serif SC",serif',fontSize:12}})),
+    markLine:{silent:true,symbol:'none',lineStyle:{color:'#e3b46a',type:'dashed'},label:{formatter:sm?'中位数\n2.5万':'中位数 2.5万',color:'#e3b46a',position:sm?'insideEndTop':'end',fontSize:sm?10:12},data:[{yAxis:25018}]},
     animationDelay:i=>i*60}]};
 });
 lazy('chart-age',()=>({grid:{left:50,right:20,top:10,bottom:30},xAxis:{type:'category',data:D.age.map(a=>a[0]),axisLine:{lineStyle:{color:LINE}},axisLabel:{color:MUTE}},yAxis:{show:false},
@@ -173,6 +184,16 @@ lazy('chart-month',()=>({grid:{left:30,right:10,top:20,bottom:50},tooltip:{...ba
 lazy('chart-rate',()=>({grid:{left:40,right:30,top:30,bottom:40},xAxis:{type:'category',data:['2025全年','2026全年','最近两条'],axisLine:{lineStyle:{color:LINE}},axisLabel:{color:INK}},yAxis:{axisLabel:{color:MUTE,formatter:'{value}%'},splitLine:{lineStyle:{color:LINE,type:'dashed'}}},
   series:[{type:'line',data:[6.65,4.96,1.44],symbolSize:12,lineStyle:{color:RUST,width:3},itemStyle:{color:RUST},label:{show:true,position:'top',formatter:'{c}%',color:INK,fontSize:14,fontFamily:'"Noto Serif SC",serif'},areaStyle:{color:'rgba(168,69,42,.08)'}}]}));
 
+/* 重新入场：把门关回去，从头再演一遍 */
+document.getElementById('replay')&&document.getElementById('replay').addEventListener('click',()=>{
+  const g=$('#gate'); gsap.killTweensOf(['#gate','.g-door','.g-door video','.g-out video','.v-name','.v-name h1','.v-hint','.v-say']);
+  window.scrollTo({top:0,behavior:'auto'}); document.body.classList.add('locked');
+  gsap.set('.g-door',{xPercent:0}); gsap.set('.g-door video',{xPercent:0}); gsap.set('.g-out video',{scale:1.3,filter:'brightness(1.7) blur(12px)'});gsap.set('.g-light',{opacity:0});gsap.set('.v-name',{y:0});gsap.set('.g-door video',{scale:1,filter:'blur(0px)'});
+  gsap.set('.v-name',{opacity:0}); gsap.set(['.v-hint','.v-say','.g-vf'],{opacity:1});
+  g.style.display='block'; gsap.fromTo(g,{opacity:0},{opacity:1,duration:.9,ease:'power2.inOut'});
+  try{$('#gIn').play();const o=$('#gOut');o.currentTime=0;o.play();}catch(e){}
+  entered=false; finish.done=0;
+});
 })();
 
 document.addEventListener('pointerdown',()=>{try{ac();AC.resume();loadPiano();}catch(e){}},{once:true});
@@ -227,16 +248,7 @@ try{gsap.to('#world img',{yPercent:-5,scale:1.06,ease:'none',scrollTrigger:{trig
 /* 门外云海提前缓冲好，开门时已经在动 */
 try{const o=document.getElementById('gOut');o&&o.addEventListener('canplay',()=>{o.play().catch(()=>{});},{once:true});}catch(e){}
 
-/* 重新入场：把门关回去，从头再演一遍 */
-document.getElementById('replay')&&document.getElementById('replay').addEventListener('click',()=>{
-  const g=$('#gate'); gsap.killTweensOf(['#gate','.g-door','.g-door video','.g-out video','.v-name','.v-name h1','.v-hint','.v-say']);
-  window.scrollTo({top:0,behavior:'auto'}); document.body.classList.add('locked');
-  gsap.set('.g-door',{xPercent:0}); gsap.set('.g-door video',{xPercent:0}); gsap.set('.g-out video',{scale:1.12});
-  gsap.set('.v-name',{opacity:0}); gsap.set(['.v-hint','.v-say','.g-vf'],{opacity:1});
-  g.style.display='block'; gsap.fromTo(g,{opacity:0},{opacity:1,duration:.9,ease:'power2.inOut'});
-  try{$('#gIn').play();const o=$('#gOut');o.currentTime=0;o.play();}catch(e){}
-  entered=false; finish.done=0;
-});
+
 
 /* 取景框时间码 */
 (function(){const e=document.getElementById('vfTc');if(!e)return;const t0=performance.now();const p=n=>String(n).padStart(2,'0');

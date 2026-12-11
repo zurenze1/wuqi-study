@@ -580,3 +580,16 @@ section{isolation:isolate}
 #gate .v-say{bottom:19vh}
 @media (max-width:700px){#gate .g-vf{inset:5vh 4vw}#gate .vf-tr{font-size:13px;letter-spacing:.15em}#gate .vf-br{display:none}#gate .vf-tl,#gate .vf-bl{left:14px}#gate .vf-tl{top:16px}#gate .vf-tr{right:14px;top:16px}#gate .vf-bl{bottom:16px}}
 #gate .vf-tr{font-size:18px;letter-spacing:.32em}@media (max-width:700px){#gate .vf-tr{font-size:14px}}
+
+/* V11 开门：门缝涌进天光 */
+#gate .g-light{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 60% 90% at 0% 50%,rgba(255,244,222,.95) 0%,rgba(255,236,205,.55) 35%,rgba(255,230,200,0) 75%)}
+#gate .g-out video{filter:brightness(1.7) blur(12px)}
+/* V11 手机首屏：上面标题、中间本人出镜视频、下面最新一条，竖着排 */
+@media (max-width:700px){
+ #hero{height:auto!important;min-height:100svh;display:flex!important;flex-direction:column;align-items:stretch!important;padding:92px 0 44px!important}
+ #hero .h-left{position:relative!important;left:auto!important;right:auto!important;width:auto!important;box-sizing:border-box;top:auto!important;bottom:auto!important;transform:none!important;padding:0 22px!important;order:1;max-width:none}
+ #hero .h-title{font-size:clamp(38px,11vw,52px)!important}
+ #hero .h-reel{order:2;display:block!important;position:relative!important;right:auto!important;top:auto!important;transform:none!important;width:auto!important;margin:30px 30px 0!important}
+ #hero .h-card{order:3;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:30px 22px 0!important}
+ #hero .h-tags span{font-size:12px;padding:6px 10px}
+}
