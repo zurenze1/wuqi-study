@@ -37,7 +37,7 @@ function loadPiano(){if(PIANO.loading||!AC)return;PIANO.loading=1;PN.forEach(n=>
 function piano(midi){if(muted)return;try{ac();bus();if(AC.state!=='running')AC.resume();loadPiano();}catch(e){return;}const a=AC;const base=[48,60,72,84];let k=0;base.forEach((m,i)=>{if(Math.abs(midi-m)<Math.abs(midi-base[k]))k=i;});const buf=PIANO[PN[k]];const t=a.currentTime+.01;
   if(!buf){const f=440*Math.pow(2,(midi-69)/12);[[1,'triangle',.32],[2,'sine',.12],[3,'sine',.05]].forEach(([m,ty,v])=>{const o=a.createOscillator();o.type=ty;o.frequency.value=f*m;const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);o.connect(g).connect(master);o.start(t);o.stop(t+1.7);});return;}
   const s=a.createBufferSource();s.buffer=buf;s.playbackRate.value=Math.pow(2,(midi-base[k])/12);const g=a.createGain();g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);s.connect(g).connect(master);s.start(t);s.stop(t+2.7);}
-function whoosh(){ if(!AC||muted) return; const a=AC,t=a.currentTime; let n=a.createBufferSource();n.buffer=noiseBuf(.6);let bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(2200,t+.45);let g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.2);g.gain.exponentialRampToValueAtTime(0.0001,t+.55);n.connect(bp).connect(g).connect(master);n.start(t);}
+function whoosh(idx){ if(!AC||muted) return; try{loadPiano();}catch(e){} const P=[60,62,64,67,69,72,74,76,79,81,84]; const midi=P[(typeof idx==='number'?idx:0)%P.length]; const base=[48,60,72,84]; let k=0; base.forEach((m,i)=>{if(Math.abs(midi-m)<Math.abs(midi-base[k]))k=i;}); const buf=PIANO[PN[k]]; if(!buf) return; const a=AC,t=a.currentTime+.01; const s=a.createBufferSource(); s.buffer=buf; s.playbackRate.value=Math.pow(2,(midi-base[k])/12); const g=a.createGain(); g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(0.0001,t+2.4); s.connect(g).connect(master); s.start(t); s.stop(t+2.5); }
 $('#mute').onclick=()=>{muted=!muted;$('#mute').classList.toggle('off',muted);if(master)master.gain.value=muted?0:.9;};
 
 /* ---------- 进入页 ---------- */
@@ -135,7 +135,7 @@ if(tlAnim)$$('.tl-item').forEach(el=>gsap.from(el,{opacity:.15,y:30,duration:.6,
 // 动画类
 ['.redo','.issue'].forEach(s=>$$(s).forEach(el=>ScrollTrigger.create({trigger:el,start:'top 75%',once:true,onEnter:()=>el.classList.add('in')})));
 // 小节标题
-$$('.sec-head').forEach(el=>gsap.from(el,{opacity:0,x:-30,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',onEnter:whoosh}}));
+$$('.sec-head').forEach((el,idx)=>gsap.from(el,{opacity:0,x:-30,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',onEnter:()=>whoosh(idx)}}));
 // 导航
 const secs=['who','numbers','map','hit','audience','good','better','peers','plan'];
 secs.forEach(id=>ScrollTrigger.create({trigger:'#'+id,start:'top 50%',end:'bottom 50%',onToggle:s=>{if(s.isActive){$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}}}));
@@ -168,8 +168,8 @@ lazy('chart-star',()=>{
   const sm=innerWidth<700;
   return {grid:sm?{left:44,right:16,top:40,bottom:40}:{left:60,right:110,top:50,bottom:50},
   tooltip:{...base.tooltip,formatter:p=>{const w=p.data.w;return `<b style="font-size:14px">${w.title}</b><br>${w.date}<br>点赞 ${w.like.toLocaleString()}${w.play?'<br>播放 '+fmt(w.play):''}<br><span style="color:#e3b46a">${matchMedia('(hover: none)').matches?'再点一次看原片 ↗':'点击看原片 ↗'}</span>`;}},
-  xAxis:{type:'time',axisLine:{lineStyle:{color:'#3a4554'}},axisLabel:{color:'#8f9aa8',formatter:sm?'{yy}.{MM}':'{yyyy}.{MM}',hideOverlap:true,fontSize:sm?10:12},splitNumber:sm?4:8,splitLine:{show:false}},
-  yAxis:{type:'log',name:'点赞',nameTextStyle:{color:'#8f9aa8'},axisLine:{show:false},axisLabel:{color:'#8f9aa8',formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#26303d',type:'dashed'}},min:1000,max:600000},
+  xAxis:{type:'time',axisLine:{lineStyle:{color:'rgba(239,230,214,.22)'}},axisLabel:{color:'#a89c88',formatter:sm?'{yy}.{MM}':'{yyyy}.{MM}',hideOverlap:true,fontSize:sm?10:12},splitNumber:sm?4:8,splitLine:{show:false}},
+  yAxis:{type:'log',name:'点赞',nameTextStyle:{color:'#a89c88'},axisLine:{show:false},axisLabel:{color:'#a89c88',formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'rgba(239,230,214,.11)',type:'dashed'}},min:1000,max:600000},
   series:[{type:'scatter',data:W.map(w=>({value:[w.date,w.like],w,symbolSize:sm?Math.max(7,Math.sqrt(w.like)/11):Math.max(10,Math.sqrt(w.like)/5.2),itemStyle:{color:top.has(w.id)?'#f0a35e':'rgba(232,226,214,.75)',shadowBlur:top.has(w.id)?28:10,shadowColor:top.has(w.id)?'rgba(240,163,94,.9)':'rgba(255,255,255,.5)'},label:{show:!sm&&top.has(w.id),position:'top',formatter:()=>w.title.length>12?w.title.slice(0,12)+'…':w.title,color:'#f3e6d0',fontFamily:'"Noto Serif SC",serif',fontSize:12}})),
     markLine:{silent:true,symbol:'none',lineStyle:{color:'#e3b46a',type:'dashed'},label:{formatter:sm?'中位数\n2.5万':'中位数 2.5万',color:'#e3b46a',position:sm?'insideEndTop':'end',fontSize:sm?10:12},data:[{yAxis:25018}]},
     animationDelay:i=>i*60}]};
@@ -256,3 +256,30 @@ try{const o=document.getElementById('gOut');o&&o.addEventListener('canplay',()=>
 /* 取景框时间码 */
 (function(){const e=document.getElementById('vfTc');if(!e)return;const t0=performance.now();const p=n=>String(n).padStart(2,'0');
  (function f(){const s=(performance.now()-t0)/1000;e.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(Math.floor(s)%60)+':'+p(Math.floor((s%1)*25));requestAnimationFrame(f);})();})();
+
+
+/* ===== V16 动态对齐双幕长画卷渐变锚点与悬浮顶栏深浅态 ===== */
+(function(){
+  const flow=document.getElementById('flow'), hit=document.getElementById('hit'), end=document.getElementById('end'), nav=document.getElementById('nav');
+  if(!flow||!hit||!end) return;
+  function syncFlow(){
+    const sm=window.innerWidth<=700;
+    const dawnY=Math.max(600, Math.round(hit.offsetTop - (sm?185:265)));
+    const duskY=Math.max(dawnY+1200, Math.round(end.offsetTop - (sm?185:265)));
+    flow.style.setProperty('--dawn-y', dawnY+'px');
+    flow.style.setProperty('--dusk-y', duskY+'px');
+  }
+  function syncNavTone(){
+    if(!nav) return;
+    const hitRect=hit.getBoundingClientRect(), endRect=end.getBoundingClientRect();
+    const inPaper=(hitRect.top < 80) && (endRect.top > 120);
+    nav.classList.toggle('on-dark', !inPaper);
+  }
+  syncFlow(); syncNavTone();
+  window.addEventListener('load', ()=>{syncFlow();syncNavTone();});
+  window.addEventListener('resize', ()=>{syncFlow();syncNavTone();});
+  window.addEventListener('scroll', syncNavTone, {passive:true});
+  if(window.ResizeObserver){ new ResizeObserver(()=>{syncFlow();syncNavTone();}).observe(flow); }
+  setTimeout(()=>{syncFlow();syncNavTone();}, 400);
+  setTimeout(()=>{syncFlow();syncNavTone();}, 1600);
+})();
