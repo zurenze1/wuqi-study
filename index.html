@@ -13,15 +13,14 @@
 
 <!-- 进入页 -->
 <div id="gate">
-  <div class="v-out" aria-hidden="true"><img class="v-far" src="img/gate_bg8.jpg" alt=""><img class="v-haze" src="img/gate_bg8.jpg" alt=""><div class="v-mist m1"></div><div class="v-mist m2"></div></div>
+  <div class="g-out" aria-hidden="true"><video id="gOut" src="clips/gate/clouds.mp4" poster="clips/gate/clouds.jpg" muted playsinline preload="auto" loop></video><div class="g-out-shade"></div></div>
   <div class="v-name"><h1>吴起</h1><p>开拍了！</p></div>
-  <div class="v-frame" aria-hidden="true"></div>
-  <div class="v-door" aria-hidden="true">
-    <div class="v-win"><img src="img/gate_bg8.jpg" alt=""></div>
-    <div class="v-handle"></div>
+  <div class="g-door" aria-hidden="true">
+    <video id="gIn" src="clips/gate/inside.mp4" poster="clips/gate/inside.jpg" muted playsinline autoplay loop preload="auto"></video>
+    <div class="g-door-shade"></div><div class="g-edge"></div>
     <p class="v-say">上车吧，去看不一样的风景</p>
   </div>
-  <p class="v-hint">点击开门 · 建议打开声音</p>
+  <p class="v-hint"><i></i>点击开门 · 建议打开声音</p>
 </div>
 
 <button id="mute" aria-label="声音">♪</button>

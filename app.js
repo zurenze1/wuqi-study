@@ -60,32 +60,31 @@ function slideDoor(t){const a=ac();
   // 门把手咔哒
   const n=a.createBufferSource();n.buffer=noiseBuf(.05);const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=a.createGain();env(g,t,.9,.001,.035);n.connect(hp).connect(g).connect(master);n.start(t);
   // 滑轨滚动
-  const r=a.createBufferSource();r.buffer=noiseBuf(1.2);const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(320,t+.12);bp.frequency.linearRampToValueAtTime(620,t+.9);const am=a.createGain();am.gain.value=.75;const lfo=a.createOscillator();lfo.frequency.value=38;const lg=a.createGain();lg.gain.value=.25;lfo.connect(lg).connect(am.gain);const g2=a.createGain();g2.gain.setValueAtTime(0.0001,t+.12);g2.gain.exponentialRampToValueAtTime(.9,t+.25);g2.gain.setValueAtTime(.9,t+.85);g2.gain.exponentialRampToValueAtTime(0.0001,t+1.05);r.connect(bp).connect(am).connect(g2).connect(master);r.start(t+.12);lfo.start(t+.12);lfo.stop(t+1.2);
+  const r=a.createBufferSource();r.buffer=noiseBuf(1.9);const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(320,t+.12);bp.frequency.linearRampToValueAtTime(620,t+1.5);const am=a.createGain();am.gain.value=.75;const lfo=a.createOscillator();lfo.frequency.value=38;const lg=a.createGain();lg.gain.value=.25;lfo.connect(lg).connect(am.gain);const g2=a.createGain();g2.gain.setValueAtTime(0.0001,t+.12);g2.gain.exponentialRampToValueAtTime(.9,t+.25);g2.gain.setValueAtTime(.9,t+.95);g2.gain.exponentialRampToValueAtTime(0.0001,t+1.7);r.connect(bp).connect(am).connect(g2).connect(master);r.start(t+.12);lfo.start(t+.12);lfo.stop(t+1.9);
   // 到头咚一声
-  const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(110,t+1.02);o.frequency.exponentialRampToValueAtTime(48,t+1.3);const g3=a.createGain();env(g3,t+1.02,1.1,.003,.35);o.connect(g3).connect(master);o.start(t+1.02);o.stop(t+1.5);
-  const k=a.createBufferSource();k.buffer=noiseBuf(.2);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g4=a.createGain();env(g4,t+1.02,.9,.002,.12);k.connect(lp).connect(g4).connect(master);k.start(t+1.02);
+  const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(110,t+1.66);o.frequency.exponentialRampToValueAtTime(48,t+1.95);const g3=a.createGain();env(g3,t+1.66,.7,.003,.35);o.connect(g3).connect(master);o.start(t+1.66);o.stop(t+2.1);
+  const k=a.createBufferSource();k.buffer=noiseBuf(.2);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g4=a.createGain();env(g4,t+1.66,.55,.002,.12);k.connect(lp).connect(g4).connect(master);k.start(t+1.66);
   // 门外的风
-  const w=a.createBufferSource();w.buffer=noiseBuf(4.5);const wl=a.createBiquadFilter();wl.type='lowpass';wl.frequency.setValueAtTime(500,t+.3);wl.frequency.linearRampToValueAtTime(900,t+2.5);const g5=a.createGain();g5.gain.setValueAtTime(0.0001,t+.3);g5.gain.exponentialRampToValueAtTime(.22,t+1.3);g5.gain.exponentialRampToValueAtTime(0.0001,t+4.4);w.connect(wl).connect(g5).connect(master);w.start(t+.3);}
+  const w=a.createBufferSource();w.buffer=noiseBuf(4.5);const wl=a.createBiquadFilter();wl.type='lowpass';wl.frequency.setValueAtTime(500,t+.3);wl.frequency.linearRampToValueAtTime(900,t+2.5);const g5=a.createGain();g5.gain.setValueAtTime(0.0001,t+.3);g5.gain.exponentialRampToValueAtTime(.26,t+1.6);g5.gain.exponentialRampToValueAtTime(0.0001,t+4.4);w.connect(wl).connect(g5).connect(master);w.start(t+.3);}
 let entered=false;
 if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
 function finish(){ if(finish.done) return; finish.done=1;
   document.body.classList.remove('locked');heroIn();
-  gsap.to('#gate',{opacity:0,duration:.9,ease:'power2.inOut',onComplete:()=>{$('#gate').style.display='none';}});
+  gsap.to('#gate',{opacity:0,duration:1.4,ease:'power2.inOut',onComplete:()=>{$('#gate').style.display='none';}});
   gsap.to('#mute',{opacity:1,duration:.5,delay:.6});
 }
 $('#gate').addEventListener('click',()=>{
   if(entered) return; entered=true;
   const a=ac(); bus(); a.resume(); slideDoor(a.currentTime+.05); loadPiano();
+  const out=$('#gOut'); try{out.play();}catch(e){}
   const tl=gsap.timeline();
-  tl.to('.v-hint',{opacity:0,duration:.3},0)
-    .to('.v-door',{xPercent:3,duration:.12,ease:'power2.out'},.05)
-    .to('.v-door',{xPercent:100,duration:.95,ease:'power2.inOut'},.2)
-    .to('.v-far',{scale:1,duration:4,ease:'power2.out'},.2)
-    .to('.v-haze',{xPercent:-6,duration:4.5,ease:'none'},.2)
-    .to('.v-name',{opacity:1,duration:1.1,ease:'power2.out'},1.15)
-    .fromTo('.v-name h1',{letterSpacing:'.32em'},{letterSpacing:'.18em',duration:1.8,ease:'expo.out'},1.15)
-    .to('.v-frame',{scale:1.25,opacity:0,duration:1.1,ease:'power2.in'},2.6)
-    .call(finish,null,3.3);
+  tl.to(['.v-hint','.v-say'],{opacity:0,duration:.5,ease:'power1.out'},0)
+    .to('.g-door',{xPercent:101,duration:1.6,ease:'power2.inOut'},.12)
+    .to('.g-door video',{xPercent:-8,duration:1.6,ease:'power2.inOut'},.12)
+    .to('.g-out video',{scale:1,duration:4.6,ease:'power2.out'},.12)
+    .to('.v-name',{opacity:1,duration:1.4,ease:'power2.out'},1.35)
+    .fromTo('.v-name h1',{letterSpacing:'.3em'},{letterSpacing:'.18em',duration:2,ease:'expo.out'},1.35)
+    .call(finish,null,3.9);
 });
 if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
 
@@ -224,3 +223,6 @@ try{gsap.to('#world img',{yPercent:-5,scale:1.06,ease:'none',scrollTrigger:{trig
  go(0,true);
  window.addEventListener('resize',()=>{const c=cur;cur=-1;go(c,true);});
 })();
+
+/* 门外云海提前缓冲好，开门时已经在动 */
+try{const o=document.getElementById('gOut');o&&o.addEventListener('canplay',()=>{o.play().catch(()=>{});},{once:true});}catch(e){}
