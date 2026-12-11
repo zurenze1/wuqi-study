@@ -593,3 +593,21 @@ section{isolation:isolate}
  #hero .h-card{order:3;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:30px 22px 0!important}
  #hero .h-tags span{font-size:12px;padding:6px 10px}
 }
+
+/* ===== V12 分区之间改成渐变过渡，不再有硬线 ===== */
+:root{--fe:150px}
+@media (max-width:700px){:root{--fe:90px}}
+#who:before,#numbers:before,#hit:before,#miss:before,#audience:before,#good:before,#better:before,#peers:before,#plan:before{display:none!important}
+#who,#numbers,#hit,#miss,#audience,#good,#better,#peers,#plan,#map,#faces,#timeline,#reel{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#who:after,#numbers:after,#hit:after,#miss:after,#audience:after,#good:after,#better:after,#peers:after,#plan:after,#map:after,#faces:after,#timeline:after,#reel:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%)}
+#who:after,#numbers:after,#hit:after,#miss:after,#audience:after,#good:after,#better:after,#peers:after,#plan:after{background:linear-gradient(90deg,rgba(var(--t),.42) 0%,rgba(var(--t),.82) 24%,rgba(var(--t),.82) 76%,rgba(var(--t),.42) 100%);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+#map:after{background:rgba(12,18,26,.72)}
+#faces:after{background:rgba(22,18,15,.74)}
+#timeline:after{background:rgba(20,16,13,.74)}
+#reel:after{background:rgba(11,11,12,.86)}
+#map,#faces,#timeline,#reel{position:relative}
+#quotes,#end{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%)}
+#end{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe));mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe))}
+#hero{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - var(--fe)),transparent 100%)}
+@media (max-width:700px){#hero{padding-bottom:110px!important}}

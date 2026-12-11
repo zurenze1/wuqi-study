@@ -6,6 +6,7 @@
 <title>吴起 开拍了</title>
 <meta name="description" content="一份关于纪录片导演吴起和抖音账号「吴起 开拍了！」的研究">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="script" href="lib/gsap.min.js" fetchpriority="high"><link rel="preload" as="script" href="lib/ScrollTrigger.min.js" fetchpriority="high"><link rel="preload" as="script" href="data.js" fetchpriority="high"><link rel="preload" as="script" href="app.js" fetchpriority="high">
 </head>
 <body class="locked">
 <div id="world" aria-hidden="true"><img src="img/bg6.jpg" alt=""><div class="v-mist w1"></div><div class="v-mist w2"></div><div class="v-mist w3"></div></div>
@@ -13,7 +14,7 @@
 
 <!-- 进入页 -->
 <div id="gate">
-  <div class="g-out" aria-hidden="true"><video id="gOut" src="clips/gate/clouds.mp4" poster="clips/gate/clouds.jpg" muted playsinline preload="auto" loop></video><div class="g-out-shade"></div></div>
+  <div class="g-out" aria-hidden="true"><video id="gOut" data-src="clips/gate/clouds.mp4" poster="clips/gate/clouds.jpg" muted playsinline preload="none" loop></video><div class="g-out-shade"></div></div>
   <div class="g-light" aria-hidden="true"></div>
   <div class="v-name"><h1>吴起</h1><p>开拍了！</p></div>
   <div class="g-door" aria-hidden="true">
@@ -26,6 +27,7 @@
   </div>
   <p class="v-hint"><i></i>点击开门 · 建议打开声音</p>
 </div>
+<script>/* 脚本没加载完时先记住点击，并在手势里解锁声音 */(function(){var g=document.getElementById('gate');g.addEventListener('click',function(){if(window.__gc)return;window.__gc=1;try{var C=window.AudioContext||window.webkitAudioContext;window.__AC=new C();window.__AC.resume();}catch(e){}if(!window.__appReady){var h=g.querySelector('.v-hint');if(h)h.lastChild.textContent='正在开门…';}});})();</script>
 
 <button id="mute" aria-label="声音">♪</button>
 <nav id="nav">
@@ -36,8 +38,8 @@
 <main>
 <!-- 首屏 -->
 <section id="hero">
-  <div class="h-bg" aria-hidden="true"><img src="img/hero_bg4.jpg" alt=""></div>
-  <figure class="h-reel"><video src="clips/hero_work.mp4" muted loop autoplay playsinline></video><figcaption><i></i>他在拍 · 贵州</figcaption></figure>
+  <div class="h-bg" aria-hidden="true"><img fetchpriority="low" src="img/hero_bg4.jpg" alt=""></div>
+  <figure class="h-reel"><video data-src="clips/hero_work.mp4" muted loop autoplay playsinline preload="none"></video><figcaption><i></i>他在拍 · 贵州</figcaption></figure>
   <div class="h-beam" aria-hidden="true"></div>
   <header class="h-top">
     <a class="h-logo" href="#hero">吴起</a>
@@ -53,7 +55,7 @@
   </div>
   <div class="h-year">/ 2026 /</div>
   <a class="h-card" href="#hit">
-    <img src="img/7703575801425300779.jpg" alt="">
+    <img fetchpriority="low" loading="lazy" src="img/7703575801425300779.jpg" alt="">
     <div><p class="h-live"><i></i>最新一条</p><b>他们值得登上央视！</b><span>播放 1087 万 · 2026.11</span></div>
   </a>
 </section>
@@ -62,7 +64,7 @@
 <section id="who" class="sec">
   <div class="sec-head"><span class="no">01</span><h3>经历</h3></div>
   <div class="who-grid">
-    <div class="who-photo reveal"><img src="img/avatar.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"><span>吴起 开拍了！</span></div>
+    <div class="who-photo reveal"><img fetchpriority="low" loading="lazy" src="img/avatar.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"><span>吴起 开拍了！</span></div>
     <div class="who-text">
       <p class="lead reveal">在北京做了十年纪录片，央视、腾讯、B站的片子里，都有署名作品。</p>
       <p class="reveal">2024年龙年春节，央视七集微纪录片《来龙去脉》，导演署名之一。</p>
@@ -80,17 +82,17 @@
     <div class="tl-item"><b>2024.02</b><p>《来龙去脉》在CCTV-1、CCTV-9首播</p></div>
     <div class="tl-item"><b>2024.08</b><p>注册抖音「吴起 开拍了！」</p></div>
     <div class="tl-item"><b>2025.02</b><p>发出第一条片子，拍春节跑单的外卖骑手</p></div>
-    <div class="tl-item big"><img class="tl-img" src="img/still_7521487758439845156_1.jpg" alt=""><b>2025.06</b><p>榕江洪灾第三天进灾区。《直击榕江水灾现场》播放657万，账号破1万粉</p></div>
-    <div class="tl-item big"><img class="tl-img" src="img/still_7555034556227669290_1.jpg" alt=""><b>2025.09</b><p>《世界第一高桥竣工不能忘记他们》，35.6万赞，至今置顶</p></div>
-    <div class="tl-item"><img class="tl-img" src="img/still_7588943671400221987_2.jpg" alt=""><b>2025.12</b><p>年终片《三十岁结束北漂，回老家创业，路在何方？》</p></div>
+    <div class="tl-item big"><img class="tl-img" loading="lazy" src="img/still_7521487758439845156_1.jpg" alt=""><b>2025.06</b><p>榕江洪灾第三天进灾区。《直击榕江水灾现场》播放657万，账号破1万粉</p></div>
+    <div class="tl-item big"><img class="tl-img" loading="lazy" src="img/still_7555034556227669290_1.jpg" alt=""><b>2025.09</b><p>《世界第一高桥竣工不能忘记他们》，35.6万赞，至今置顶</p></div>
+    <div class="tl-item"><img class="tl-img" loading="lazy" src="img/still_7588943671400221987_2.jpg" alt=""><b>2025.12</b><p>年终片《三十岁结束北漂，回老家创业，路在何方？》</p></div>
     <div class="tl-item"><b>2026.05</b><p>第一次品牌共创，OBSBOT寻影</p></div>
     <div class="tl-item"><b>2026.10</b><p>《集市人间》在CCTV-9播出</p></div>
-    <div class="tl-item big"><img class="tl-img" src="img/still_7703575801425300779_2.jpg" alt=""><b>2026.11</b><p>《他们值得登上央视！》，播放1087万，账号最高</p></div>
+    <div class="tl-item big"><img class="tl-img" loading="lazy" src="img/still_7703575801425300779_2.jpg" alt=""><b>2026.11</b><p>《他们值得登上央视！》，播放1087万，账号最高</p></div>
   </div>
 </section>
 
 <section id="quotes" class="sec">
-  <video class="q-bg" src="clips/flood_wade.mp4" muted loop autoplay playsinline></video>
+  <video class="q-bg" data-src="clips/flood_wade.mp4" muted loop autoplay playsinline preload="none"></video>
   <div class="sec-head"><span class="no">01·2</span><h3>片子里说过的话</h3></div>
   <blockquote class="q reveal">“纪录片解决不了编制，也拿不着北京的户口，更赚不着在北京买房的钱。”</blockquote>
   <blockquote class="q reveal">“内容不是虚浮的流量，是实实在在能帮到人的力量。”</blockquote>
@@ -141,7 +143,7 @@
       <div class="rl-tc"><span>00:00</span><span id="rlT1">01:00</span><span id="rlT2">02:00</span><span id="rlDur">02:39</span></div>
       <div class="rl-ruler" id="rlRuler"></div>
       <div class="rl-bx"></div><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-      <div class="rl-vids"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>
+      <div class="rl-vids"><video muted playsinline preload="metadata"></video><video muted playsinline preload="metadata"></video></div>
       <span class="rl-rec" id="rlRec">PLAY</span>
       <div class="rl-play"><i id="rlBar"></i></div>
     </div>
@@ -247,7 +249,7 @@
 <section id="peers" class="sec">
   <div class="sec-head"><span class="no">09</span><h3>几位同行</h3></div>
   <p class="intro reveal">这几位走的路，和你有些像。我从他们身上各找了一个做法，不一定都合适，供你参考。</p>
-  <div class="pcs"><div class="pc reveal"><img src="img/p1.jpg" alt=""><h4>小徐霞客</h4><p class="pc-n">48.6万粉</p><p class="pc-l"><span>像的地方</span>也拍过花江峡谷那座桥。最火的一条，拍的就是桥上的工人，325万赞。</p><p class="pc-l"><span>可以借的</span>同一个题，正片之外，把最有劲的一个动作剪成二十秒单独发。</p></div><div class="pc reveal"><img src="img/p2.jpg" alt=""><h4>孙春龙 带你去找光</h4><p class="pc-n">84.7万粉</p><p class="pc-l"><span>像的地方</span>记者出身，常在贵州、云南拍老兵。</p><p class="pc-l"><span>可以借的</span>开头先拍一件老物件，片尾留一句具体到县的寻人线索。</p></div><div class="pc reveal"><img src="img/p3.jpg" alt=""><h4>四羊</h4><p class="pc-n">234.8万粉</p><p class="pc-l"><span>像的地方</span>电视台出身，也在人间观察计划里。</p><p class="pc-l"><span>可以借的</span>给片子里的人安排一件现场的小事，结尾帮他把日子改善一点，品牌合作也能顺着接进来。</p></div><div class="pc reveal"><img src="img/p4.jpg" alt=""><h4>木兰来了</h4><p class="pc-n">162万粉</p><p class="pc-l"><span>像的地方</span>纪录片导演出身，长片筹不到钱，转做短片。</p><p class="pc-l"><span>可以借的</span>拍火了的人，半年后回去再拍一次。</p></div><div class="pc reveal"><img src="img/p5.jpg" alt=""><h4>孟潇</h4><p class="pc-n">72万粉</p><p class="pc-l"><span>像的地方</span>独立纪录片导演，一个人一台机器，拍老兵和留守老人。</p><p class="pc-l"><span>可以借的</span>拍老人时，顺手帮他了一个小心愿，修一张老照片，见一个老朋友。</p></div><div class="pc reveal"><img src="img/p6.jpg" alt=""><h4>一只瓜子儿</h4><p class="pc-n">129.1万粉</p><p class="pc-l"><span>像的地方</span>也拍过广西水灾和农村老人，片长三到六分钟。</p><p class="pc-l"><span>可以借的</span>标题落到一个具体的人身上，比如《这个“2元书记”，成为了200多位老人的儿子》。</p></div></div>
+  <div class="pcs"><div class="pc reveal"><img loading="lazy" src="img/p1.jpg" alt=""><h4>小徐霞客</h4><p class="pc-n">48.6万粉</p><p class="pc-l"><span>像的地方</span>也拍过花江峡谷那座桥。最火的一条，拍的就是桥上的工人，325万赞。</p><p class="pc-l"><span>可以借的</span>同一个题，正片之外，把最有劲的一个动作剪成二十秒单独发。</p></div><div class="pc reveal"><img loading="lazy" src="img/p2.jpg" alt=""><h4>孙春龙 带你去找光</h4><p class="pc-n">84.7万粉</p><p class="pc-l"><span>像的地方</span>记者出身，常在贵州、云南拍老兵。</p><p class="pc-l"><span>可以借的</span>开头先拍一件老物件，片尾留一句具体到县的寻人线索。</p></div><div class="pc reveal"><img loading="lazy" src="img/p3.jpg" alt=""><h4>四羊</h4><p class="pc-n">234.8万粉</p><p class="pc-l"><span>像的地方</span>电视台出身，也在人间观察计划里。</p><p class="pc-l"><span>可以借的</span>给片子里的人安排一件现场的小事，结尾帮他把日子改善一点，品牌合作也能顺着接进来。</p></div><div class="pc reveal"><img loading="lazy" src="img/p4.jpg" alt=""><h4>木兰来了</h4><p class="pc-n">162万粉</p><p class="pc-l"><span>像的地方</span>纪录片导演出身，长片筹不到钱，转做短片。</p><p class="pc-l"><span>可以借的</span>拍火了的人，半年后回去再拍一次。</p></div><div class="pc reveal"><img loading="lazy" src="img/p5.jpg" alt=""><h4>孟潇</h4><p class="pc-n">72万粉</p><p class="pc-l"><span>像的地方</span>独立纪录片导演，一个人一台机器，拍老兵和留守老人。</p><p class="pc-l"><span>可以借的</span>拍老人时，顺手帮他了一个小心愿，修一张老照片，见一个老朋友。</p></div><div class="pc reveal"><img loading="lazy" src="img/p6.jpg" alt=""><h4>一只瓜子儿</h4><p class="pc-n">129.1万粉</p><p class="pc-l"><span>像的地方</span>也拍过广西水灾和农村老人，片长三到六分钟。</p><p class="pc-l"><span>可以借的</span>标题落到一个具体的人身上，比如《这个“2元书记”，成为了200多位老人的儿子》。</p></div></div>
 </section>
 
 <!-- 我来做 -->
@@ -268,10 +270,10 @@
 </section>
 </main>
 
-<script src="lib/gsap.min.js"></script>
-<script src="lib/ScrollTrigger.min.js"></script>
-<script src="lib/echarts.min.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="lib/echarts.min.js" defer></script>
 </body>
 </html>

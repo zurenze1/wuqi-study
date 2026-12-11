@@ -7,7 +7,7 @@ const imgTag=(id,cls='')=>`<img src="${cover(id)}" alt="" loading="lazy" onerror
 
 /* ---------- 声音（全部用代码合成，不加载外部音频） ---------- */
 let AC=null, master=null, muted=false;
-function ac(){ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.9; master.connect(AC.destination);} return AC; }
+function ac(){ if(!AC){AC=window.__AC||new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.9; master.connect(AC.destination);} return AC; }
 function noiseBuf(sec){const a=ac(),b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function env(g,t,peak,att,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec);}
 function door(t){ const a=ac();
@@ -95,6 +95,8 @@ $('#gate').addEventListener('click',()=>{
     .call(finish,null,4.4);
 });
 if(location.search.includes('clicktest'))setTimeout(()=>$('#gate').click(),300);
+window.__appReady=1; {const go=$('#gOut');go.src=go.dataset.src;go.preload='auto';go.load();setTimeout(()=>{const hv=$('#hero .h-reel video');if(hv&&hv.dataset.src){hv.src=hv.dataset.src;hv.play().catch(()=>{});}},1500);} if(window.__gc){const h=$('.v-hint');if(h)h.lastChild.textContent='点击开门 · 建议打开声音';$('#gate').dispatchEvent(new Event('click'));}
+{const fv=$('.q-bg');if(fv&&fv.dataset.src){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting||es[0].boundingClientRect.top<innerHeight*2.5){fv.src=fv.dataset.src;fv.play().catch(()=>{});io.disconnect();}},{rootMargin:'1500px 0px'});io.observe(fv);}}
 
 if(location.search.includes('shot')){document.body.classList.remove('locked');$('#gate').style.display='none';document.head.insertAdjacentHTML('beforeend','<style>.reveal,.card{opacity:1!important;transform:none!important}#timeline{height:auto}#hero{height:900px!important}#end{min-height:900px!important}.tl-track{flex-wrap:wrap;width:auto;padding:60px 8vw;gap:30px}</style>');}
 /* ---------- 首屏胶片 ---------- */
@@ -153,7 +155,8 @@ ScrollTrigger.create({trigger:hearts,start:'top 80%',once:true,onEnter:()=>gsap.
 const FONT='"Noto Sans SC","PingFang SC",sans-serif', INK='#1d1a17', MUTE='#8d8376', RUST='#a8452a', LINE='#d5cab9';
 const base={textStyle:{fontFamily:FONT,color:INK},animationDuration:1600,animationEasing:'cubicOut',grid:{left:50,right:20,top:20,bottom:40},tooltip:{backgroundColor:'#1d1a17',borderWidth:0,textStyle:{color:'#f2ede4',fontFamily:FONT}}};
 const charts={};
-function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;return;}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;if(id==='chart-star')starNotes(c);}});}
+const whenE=f=>{if(window.echarts)return f();const t=setInterval(()=>{if(window.echarts){clearInterval(t);f();}},120);};
+function lazy(id,optFn){const el=$('#'+id);if(location.search.includes('shot')){return whenE(()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn(),{animation:false}));charts[id]=c;});}ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>whenE(()=>{const c=echarts.init(el,null,{renderer:'svg'});c.setOption(Object.assign({},base,optFn()));charts[id]=c;if(id==='chart-star')starNotes(c);})});}
 const SCALE=[0,2,4,7,9];
 function starNotes(c){let last=null,tapped=null;const touch=matchMedia('(hover: none)').matches;const note=p=>{const lv=Math.log10(p.data.w.like);const step=Math.round((lv-3.3)/(5.6-3.3)*14);const s=Math.max(0,Math.min(14,step));piano(55+Math.floor(s/5)*12+SCALE[s%5]);};
   c.on('mouseover',p=>{if(touch||!p.data||!p.data.w||p.dataIndex===last)return;last=p.dataIndex;note(p);});c.on('mouseout',()=>{last=null;});
