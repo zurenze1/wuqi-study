@@ -616,3 +616,4 @@ section{isolation:isolate}
 #gate .v-name:before{background:radial-gradient(ellipse,rgba(12,10,8,.2) 0%,rgba(12,10,8,0) 62%)!important}
 #gate .v-name{text-shadow:0 2px 30px rgba(0,0,0,.35),0 0 80px rgba(0,0,0,.2)!important}
 #gate .v-name p{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.5)!important}
+#hero .h-bg:after{background:linear-gradient(90deg,rgba(14,10,8,.72) 0%,rgba(14,10,8,.42) 38%,rgba(14,10,8,0) 70%),linear-gradient(0deg,rgba(14,10,8,.6) 0%,transparent 35%),linear-gradient(180deg,rgba(14,10,8,.35) 0%,transparent 20%)!important}
