@@ -594,186 +594,26 @@ section{isolation:isolate}
  #hero .h-tags span{font-size:12px;padding:6px 10px}
 }
 
-/* ===== V13 门外云海提亮保留 ===== */
+/* ===== V12 分区之间改成渐变过渡，不再有硬线 ===== */
+:root{--fe:150px}
+@media (max-width:700px){:root{--fe:90px}}
+#who:before,#numbers:before,#hit:before,#miss:before,#audience:before,#good:before,#better:before,#peers:before,#plan:before{display:none!important}
+#who,#numbers,#hit,#miss,#audience,#good,#better,#peers,#plan,#map,#faces,#timeline,#reel{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#who:after,#numbers:after,#hit:after,#miss:after,#audience:after,#good:after,#better:after,#peers:after,#plan:after,#map:after,#faces:after,#timeline:after,#reel:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%)}
+#who:after,#numbers:after,#hit:after,#miss:after,#audience:after,#good:after,#better:after,#peers:after,#plan:after{background:linear-gradient(90deg,rgba(var(--t),.42) 0%,rgba(var(--t),.82) 24%,rgba(var(--t),.82) 76%,rgba(var(--t),.42) 100%);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+#map:after{background:rgba(12,18,26,.72)}
+#faces:after{background:rgba(22,18,15,.74)}
+#timeline:after{background:rgba(20,16,13,.74)}
+#reel:after{background:rgba(11,11,12,.86)}
+#map,#faces,#timeline,#reel{position:relative}
+#quotes,#end{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe),#000 calc(100% - var(--fe)),transparent 100%)}
+#end{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe));mask-image:linear-gradient(180deg,transparent 0,#000 var(--fe))}
+#hero{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--fe)),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - var(--fe)),transparent 100%)}
+@media (max-width:700px){#hero{padding-bottom:110px!important}}
+/* V13 门外云海提亮：减轻压暗 */
 #gate .g-out-shade{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.14) 100%),linear-gradient(0deg,rgba(10,8,6,.16),transparent 35%)!important}
 #gate .v-name:before{background:radial-gradient(ellipse,rgba(12,10,8,.2) 0%,rgba(12,10,8,0) 62%)!important}
 #gate .v-name{text-shadow:0 2px 30px rgba(0,0,0,.35),0 0 80px rgba(0,0,0,.2)!important}
 #gate .v-name p{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.5)!important}
-
-/* ===== V16 全站干净连贯双幕画卷（彻底根除分区断层横线与杂乱跳色） ===== */
-/* 1. 首屏底部余弦平滑沉入深山墨色 #14110f，与下方画卷 0 色差无缝相接 */
-#hero{-webkit-mask-image:none!important;mask-image:none!important;background:#14110f!important}
-#hero .h-bg:after{
-  background:
-    linear-gradient(180deg, rgba(20,17,15,.36) 0%, rgba(20,17,15,0) 20%, rgba(20,17,15,0) 52%, rgba(20,17,15,0.0000) 52.0%, rgba(20,17,15,0.0096) 55.0%, rgba(20,17,15,0.0381) 58.0%, rgba(20,17,15,0.0843) 61.0%, rgba(20,17,15,0.1464) 64.0%, rgba(20,17,15,0.2222) 67.0%, rgba(20,17,15,0.3087) 70.0%, rgba(20,17,15,0.4025) 73.0%, rgba(20,17,15,0.5000) 76.0%, rgba(20,17,15,0.5975) 79.0%, rgba(20,17,15,0.6913) 82.0%, rgba(20,17,15,0.7778) 85.0%, rgba(20,17,15,0.8536) 88.0%, rgba(20,17,15,0.9157) 91.0%, rgba(20,17,15,0.9619) 94.0%, rgba(20,17,15,0.9904) 97.0%, rgba(20,17,15,1.0000) 100.0%),
-    linear-gradient(90deg, rgba(16,13,11,.74) 0%, rgba(16,13,11,.42) 38%, rgba(16,13,11,0) 70%)!important;
-}
-
-/* 2. 顶部悬浮胶囊导航（不再铺满全屏宽度的白色渐变条，彻底杜绝顶栏横纹） */
-#nav{
-  top:16px!important;left:50%!important;right:auto!important;transform:translateX(-50%) translateY(-8px);
-  width:max-content;max-width:calc(100vw - 32px);padding:10px 26px!important;border-radius:999px;
-  background:rgba(245,240,232,.84)!important;border:1px solid rgba(180,168,150,.32);
-  box-shadow:0 10px 32px rgba(0,0,0,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:opacity .35s,transform .35s,background .45s,border-color .45s!important;
-}
-#nav.show{transform:translateX(-50%) translateY(0)}
-#nav.on-dark{background:rgba(24,20,17,.74)!important;border-color:rgba(239,230,214,.16);box-shadow:0 12px 36px rgba(0,0,0,.38)}
-#nav.on-dark a{color:rgba(239,230,214,.78)}
-#nav.on-dark a.on{color:#e8c084}
-#nav.on-dark a.on:after{background:#e8c084}
-
-/* 3. 单一连续长画卷容器 #flow：废除一切单节透明遮罩、单节背景框与 backdrop-filter 矩形边 */
-#flow{
-  position:relative;margin-top:-2px;padding-top:2px;
-  background:linear-gradient(180deg,
-    rgba(20,17,15,1.0000) 0.0px,
-    rgba(20,17,15,0.9987) 27.5px,
-    rgba(20,17,15,0.9947) 55.0px,
-    rgba(20,17,15,0.9882) 82.5px,
-    rgba(20,17,15,0.9795) 110.0px,
-    rgba(20,17,15,0.9689) 137.5px,
-    rgba(20,17,15,0.9568) 165.0px,
-    rgba(20,17,15,0.9437) 192.5px,
-    rgba(20,17,15,0.9300) 220.0px,
-    rgba(20,17,15,0.9163) 247.5px,
-    rgba(20,17,15,0.9032) 275.0px,
-    rgba(20,17,15,0.8911) 302.5px,
-    rgba(20,17,15,0.8805) 330.0px,
-    rgba(20,17,15,0.8718) 357.5px,
-    rgba(20,17,15,0.8653) 385.0px,
-    rgba(20,17,15,0.8613) 412.5px,
-    rgba(20,17,15,0.8600) 440.0px,
-    rgba(20,17,15,0.8600) var(--dawn-y, 4600px),
-    rgba(21,18,16,0.8603) calc(var(--dawn-y, 4600px) + 28.0px),
-    rgba(26,23,21,0.8612) calc(var(--dawn-y, 4600px) + 56.0px),
-    rgba(33,30,27,0.8627) calc(var(--dawn-y, 4600px) + 84.0px),
-    rgba(42,39,36,0.8648) calc(var(--dawn-y, 4600px) + 112.0px),
-    rgba(54,51,48,0.8673) calc(var(--dawn-y, 4600px) + 140.0px),
-    rgba(68,64,61,0.8703) calc(var(--dawn-y, 4600px) + 168.0px),
-    rgba(83,80,76,0.8737) calc(var(--dawn-y, 4600px) + 196.0px),
-    rgba(100,96,91,0.8773) calc(var(--dawn-y, 4600px) + 224.0px),
-    rgba(117,113,108,0.8811) calc(var(--dawn-y, 4600px) + 252.0px),
-    rgba(134,130,125,0.8850) calc(var(--dawn-y, 4600px) + 280.0px),
-    rgba(151,147,141,0.8889) calc(var(--dawn-y, 4600px) + 308.0px),
-    rgba(168,164,157,0.8927) calc(var(--dawn-y, 4600px) + 336.0px),
-    rgba(184,179,172,0.8963) calc(var(--dawn-y, 4600px) + 364.0px),
-    rgba(198,194,186,0.8997) calc(var(--dawn-y, 4600px) + 392.0px),
-    rgba(211,206,198,0.9027) calc(var(--dawn-y, 4600px) + 420.0px),
-    rgba(222,217,209,0.9052) calc(var(--dawn-y, 4600px) + 448.0px),
-    rgba(231,226,217,0.9073) calc(var(--dawn-y, 4600px) + 476.0px),
-    rgba(237,232,223,0.9088) calc(var(--dawn-y, 4600px) + 504.0px),
-    rgba(241,236,227,0.9097) calc(var(--dawn-y, 4600px) + 532.0px),
-    rgba(242,237,228,0.9100) calc(var(--dawn-y, 4600px) + 560.0px),
-    rgba(242,237,228,0.9100) var(--dusk-y, 9800px),
-    rgba(241,236,227,0.9101) calc(var(--dusk-y, 9800px) + 27.0px),
-    rgba(236,231,223,0.9105) calc(var(--dusk-y, 9800px) + 54.0px),
-    rgba(230,225,216,0.9111) calc(var(--dusk-y, 9800px) + 81.0px),
-    rgba(220,215,207,0.9119) calc(var(--dusk-y, 9800px) + 108.0px),
-    rgba(209,204,196,0.9129) calc(var(--dusk-y, 9800px) + 135.0px),
-    rgba(195,190,183,0.9141) calc(var(--dusk-y, 9800px) + 162.0px),
-    rgba(180,175,168,0.9155) calc(var(--dusk-y, 9800px) + 189.0px),
-    rgba(164,159,153,0.9169) calc(var(--dusk-y, 9800px) + 216.0px),
-    rgba(146,142,136,0.9184) calc(var(--dusk-y, 9800px) + 243.0px),
-    rgba(129,125,119,0.9200) calc(var(--dusk-y, 9800px) + 270.0px),
-    rgba(111,107,103,0.9216) calc(var(--dusk-y, 9800px) + 297.0px),
-    rgba(94,91,86,0.9231) calc(var(--dusk-y, 9800px) + 324.0px),
-    rgba(78,75,71,0.9245) calc(var(--dusk-y, 9800px) + 351.0px),
-    rgba(63,60,57,0.9259) calc(var(--dusk-y, 9800px) + 378.0px),
-    rgba(50,47,44,0.9271) calc(var(--dusk-y, 9800px) + 405.0px),
-    rgba(39,36,33,0.9281) calc(var(--dusk-y, 9800px) + 432.0px),
-    rgba(30,27,24,0.9289) calc(var(--dusk-y, 9800px) + 459.0px),
-    rgba(23,20,18,0.9295) calc(var(--dusk-y, 9800px) + 486.0px),
-    rgba(19,16,14,0.9299) calc(var(--dusk-y, 9800px) + 513.0px),
-    rgba(18,15,13,0.9300) calc(var(--dusk-y, 9800px) + 540.0px),
-    rgba(18,15,13,0.9300) 100%
-  );
-}
-/* 全画卷统一极细胶片防色带颗粒（替代单节裁剪颗粒，消除交界处颗粒断线） */
-#flow:before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.028;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-#flow>section{
-  background:transparent!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-  -webkit-mask-image:none!important;mask-image:none!important;
-  isolation:auto!important;position:relative;z-index:1;
-}
-#who:before,#numbers:before,#hit:before,#miss:before,#audience:before,#good:before,#better:before,#peers:before,#plan:before,
-#who:after,#numbers:after,#hit:after,#miss:after,#audience:after,#good:after,#better:after,#peers:after,#plan:after,
-#map:after,#faces:after,#timeline:after,#reel:after{display:none!important}
-
-/* 4. 上半卷：统一深山暗房纪实调（01经历 → 01·1走过的路 → 01·2原话 → 01·3群像 → 02账号 → 03星图 → 作品滚轮） */
-#who,#timeline,#quotes,#faces,#numbers,#map,#reel{color:#efe6d6}
-#who .sec-head,#quotes .sec-head,#numbers .sec-head,#map .sec-head{border-bottom-color:rgba(239,230,214,.16)!important}
-#who .no,#quotes .no,#numbers .no,#map .no{color:var(--gold)!important}
-#who h3,#quotes h3,#numbers h3,#map h3{color:#f5eee2}
-#who .lead{color:#f5eee2}
-#who p{color:#cdc1ae}
-#who .who-photo{background:rgba(255,255,255,.06)!important;box-shadow:0 0 0 1px rgba(200,164,106,.28),0 24px 60px rgba(0,0,0,.45)}
-
-/* 01·2 引语屏：去掉突兀砖红块，背景洪水跟拍视频用椭圆径向羽化柔和浮现，四边绝不碰边界 */
-#quotes .q{color:#f7efe2}
-#quotes .src{color:#b6a791}
-#quotes .imp{background:rgba(255,248,236,.045)!important;border:1px solid rgba(239,230,214,.12);border-radius:4px}
-#quotes .imp b{color:#e6bc80}
-#quotes .imp span{color:#e8dfd1}
-#quotes .imp p{color:#cabfae}
-#quotes .note{border-left-color:var(--gold);color:#ece2d2}
-#quotes .q-bg{
-  opacity:.15!important;filter:grayscale(1) contrast(1.06)!important;mix-blend-mode:normal!important;
-  -webkit-mask-image:radial-gradient(ellipse 76% 52% at 50% 50%,#000 10%,rgba(0,0,0,.55) 46%,rgba(0,0,0,.12) 74%,transparent 96%);
-  mask-image:radial-gradient(ellipse 76% 52% at 50% 50%,#000 10%,rgba(0,0,0,.55) 46%,rgba(0,0,0,.12) 74%,transparent 96%);
-}
-
-/* 02 账号数字屏：融入深山暗房卷，消除夹在两块深色屏之间的刺眼白块 */
-#numbers .nums{border-top:1px solid rgba(239,230,214,.2)!important}
-#numbers .num{border-bottom-color:rgba(239,230,214,.14)!important}
-#numbers .num:not(:nth-child(3n)){border-right-color:rgba(239,230,214,.14)!important}
-@media (max-width:820px){#numbers .num:nth-child(odd){border-right-color:rgba(239,230,214,.14)!important}}
-#numbers .num b{color:#f6efe3}
-#numbers .num i{color:var(--gold)}
-#numbers .num span{color:#a69a88}
-#numbers .col{border-top:2px solid rgba(200,164,106,.55)}
-#numbers .col h4{color:#f4ede1}
-#numbers .col .cn{color:#db8360}
-#numbers .col p{color:#c7bba8}
-
-/* 03 星图与作品滚轮：由冷蓝黑统一为暖炭墨与香槟金标尺，并去掉贯穿全屏宽的水平虚线 */
-#map .intro{color:#a99d8b}
-#map p{color:#cfc4b2}
-#reel{
-  --rl-line:rgba(212,176,120,.24)!important;
-  --rl-line2:rgba(212,176,120,.12)!important;
-  --rl-acc:#dcb478!important;
-  margin-bottom:260px;
-}
-.rl-hl{left:30%!important;right:30%!important}
-.rl-ruler span:nth-child(5n+1){background:rgba(220,180,120,.6)!important}
-
-/* 5. 下半卷：统一暖雾宣纸调（04播得好 → 05播得少 → 06谁在看 → 07好在哪 → 08可更好 → 09同行 → 10建议） */
-#hit{padding-top:300px!important}
-#hit .sec-head,#miss .sec-head,#audience .sec-head,#good .sec-head,#better .sec-head,#peers .sec-head,#plan .sec-head{border-bottom-color:rgba(135,120,100,.24)!important}
-#miss .redo{background:rgba(232,225,213,.62)!important;border-color:rgba(165,150,130,.36)!important;border-radius:4px}
-#peers .pc{background:rgba(255,252,246,.56)!important;border:1px solid rgba(165,150,130,.28);border-top:2px solid var(--ink)}
-#peers .ln{border-color:var(--ink)}
-#plan{padding-bottom:280px!important}
-
-/* 6. 尾声屏：顺着暮色过渡自然沉入夜色，背景剧照径向羽化无横边 */
-#end{min-height:92vh;padding-top:260px!important;margin-top:0!important}
-#end .grain{display:none!important}
-#end:before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:url(img/still_7555034556227669290_1.jpg) center/cover no-repeat;
-  opacity:.18;filter:saturate(.85);
-  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 60%,#000 8%,rgba(0,0,0,.45) 52%,transparent 94%);
-  mask-image:radial-gradient(ellipse 80% 55% at 50% 60%,#000 8%,rgba(0,0,0,.45) 52%,transparent 94%);
-}
-#end>*{position:relative;z-index:1}
-@media (max-width:700px){
-  #reel{margin-bottom:180px}
-  #hit{padding-top:210px!important}
-  #plan{padding-bottom:200px!important}
-  #end{padding-top:190px!important}
-}
+#hero .h-bg:after{background:linear-gradient(90deg,rgba(14,10,8,.72) 0%,rgba(14,10,8,.42) 38%,rgba(14,10,8,0) 70%),linear-gradient(0deg,rgba(14,10,8,.6) 0%,transparent 35%),linear-gradient(180deg,rgba(14,10,8,.35) 0%,transparent 20%)!important}

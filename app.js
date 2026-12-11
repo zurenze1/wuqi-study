@@ -168,8 +168,8 @@ lazy('chart-star',()=>{
   const sm=innerWidth<700;
   return {grid:sm?{left:44,right:16,top:40,bottom:40}:{left:60,right:110,top:50,bottom:50},
   tooltip:{...base.tooltip,formatter:p=>{const w=p.data.w;return `<b style="font-size:14px">${w.title}</b><br>${w.date}<br>点赞 ${w.like.toLocaleString()}${w.play?'<br>播放 '+fmt(w.play):''}<br><span style="color:#e3b46a">${matchMedia('(hover: none)').matches?'再点一次看原片 ↗':'点击看原片 ↗'}</span>`;}},
-  xAxis:{type:'time',axisLine:{lineStyle:{color:'rgba(239,230,214,.22)'}},axisLabel:{color:'#a89c88',formatter:sm?'{yy}.{MM}':'{yyyy}.{MM}',hideOverlap:true,fontSize:sm?10:12},splitNumber:sm?4:8,splitLine:{show:false}},
-  yAxis:{type:'log',name:'点赞',nameTextStyle:{color:'#a89c88'},axisLine:{show:false},axisLabel:{color:'#a89c88',formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'rgba(239,230,214,.11)',type:'dashed'}},min:1000,max:600000},
+  xAxis:{type:'time',axisLine:{lineStyle:{color:'#3a4554'}},axisLabel:{color:'#8f9aa8',formatter:sm?'{yy}.{MM}':'{yyyy}.{MM}',hideOverlap:true,fontSize:sm?10:12},splitNumber:sm?4:8,splitLine:{show:false}},
+  yAxis:{type:'log',name:'点赞',nameTextStyle:{color:'#8f9aa8'},axisLine:{show:false},axisLabel:{color:'#8f9aa8',formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#26303d',type:'dashed'}},min:1000,max:600000},
   series:[{type:'scatter',data:W.map(w=>({value:[w.date,w.like],w,symbolSize:sm?Math.max(7,Math.sqrt(w.like)/11):Math.max(10,Math.sqrt(w.like)/5.2),itemStyle:{color:top.has(w.id)?'#f0a35e':'rgba(232,226,214,.75)',shadowBlur:top.has(w.id)?28:10,shadowColor:top.has(w.id)?'rgba(240,163,94,.9)':'rgba(255,255,255,.5)'},label:{show:!sm&&top.has(w.id),position:'top',formatter:()=>w.title.length>12?w.title.slice(0,12)+'…':w.title,color:'#f3e6d0',fontFamily:'"Noto Serif SC",serif',fontSize:12}})),
     markLine:{silent:true,symbol:'none',lineStyle:{color:'#e3b46a',type:'dashed'},label:{formatter:sm?'中位数\n2.5万':'中位数 2.5万',color:'#e3b46a',position:sm?'insideEndTop':'end',fontSize:sm?10:12},data:[{yAxis:25018}]},
     animationDelay:i=>i*60}]};
@@ -256,30 +256,3 @@ try{const o=document.getElementById('gOut');o&&o.addEventListener('canplay',()=>
 /* 取景框时间码 */
 (function(){const e=document.getElementById('vfTc');if(!e)return;const t0=performance.now();const p=n=>String(n).padStart(2,'0');
  (function f(){const s=(performance.now()-t0)/1000;e.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(Math.floor(s)%60)+':'+p(Math.floor((s%1)*25));requestAnimationFrame(f);})();})();
-
-
-/* ===== V16 动态对齐双幕长画卷渐变锚点与悬浮顶栏深浅态 ===== */
-(function(){
-  const flow=document.getElementById('flow'), hit=document.getElementById('hit'), end=document.getElementById('end'), nav=document.getElementById('nav');
-  if(!flow||!hit||!end) return;
-  function syncFlow(){
-    const sm=window.innerWidth<=700;
-    const dawnY=Math.max(600, Math.round(hit.offsetTop - (sm?185:265)));
-    const duskY=Math.max(dawnY+1200, Math.round(end.offsetTop - (sm?185:265)));
-    flow.style.setProperty('--dawn-y', dawnY+'px');
-    flow.style.setProperty('--dusk-y', duskY+'px');
-  }
-  function syncNavTone(){
-    if(!nav) return;
-    const hitRect=hit.getBoundingClientRect(), endRect=end.getBoundingClientRect();
-    const inPaper=(hitRect.top < 80) && (endRect.top > 120);
-    nav.classList.toggle('on-dark', !inPaper);
-  }
-  syncFlow(); syncNavTone();
-  window.addEventListener('load', ()=>{syncFlow();syncNavTone();});
-  window.addEventListener('resize', ()=>{syncFlow();syncNavTone();});
-  window.addEventListener('scroll', syncNavTone, {passive:true});
-  if(window.ResizeObserver){ new ResizeObserver(()=>{syncFlow();syncNavTone();}).observe(flow); }
-  setTimeout(()=>{syncFlow();syncNavTone();}, 400);
-  setTimeout(()=>{syncFlow();syncNavTone();}, 1600);
-})();
