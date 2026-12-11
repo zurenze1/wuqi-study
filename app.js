@@ -78,7 +78,7 @@ $('#gate').addEventListener('click',()=>{
   const a=ac(); bus(); a.resume(); slideDoor(a.currentTime+.05); loadPiano();
   const out=$('#gOut'); try{out.play();}catch(e){}
   const tl=gsap.timeline();
-  tl.to(['.v-hint','.v-say'],{opacity:0,duration:.5,ease:'power1.out'},0)
+  tl.to(['.v-hint','.v-say','.g-vf'],{opacity:0,duration:.5,ease:'power1.out'},0)
     .to('.g-door',{xPercent:101,duration:1.6,ease:'power2.inOut'},.12)
     .to('.g-door video',{xPercent:-8,duration:1.6,ease:'power2.inOut'},.12)
     .to('.g-out video',{scale:1,duration:4.6,ease:'power2.out'},.12)
@@ -226,3 +226,18 @@ try{gsap.to('#world img',{yPercent:-5,scale:1.06,ease:'none',scrollTrigger:{trig
 
 /* 门外云海提前缓冲好，开门时已经在动 */
 try{const o=document.getElementById('gOut');o&&o.addEventListener('canplay',()=>{o.play().catch(()=>{});},{once:true});}catch(e){}
+
+/* 重新入场：把门关回去，从头再演一遍 */
+document.getElementById('replay')&&document.getElementById('replay').addEventListener('click',()=>{
+  const g=$('#gate'); gsap.killTweensOf(['#gate','.g-door','.g-door video','.g-out video','.v-name','.v-name h1','.v-hint','.v-say']);
+  window.scrollTo({top:0,behavior:'auto'}); document.body.classList.add('locked');
+  gsap.set('.g-door',{xPercent:0}); gsap.set('.g-door video',{xPercent:0}); gsap.set('.g-out video',{scale:1.12});
+  gsap.set('.v-name',{opacity:0}); gsap.set(['.v-hint','.v-say','.g-vf'],{opacity:1});
+  g.style.display='block'; gsap.fromTo(g,{opacity:0},{opacity:1,duration:.9,ease:'power2.inOut'});
+  try{$('#gIn').play();const o=$('#gOut');o.currentTime=0;o.play();}catch(e){}
+  entered=false; finish.done=0;
+});
+
+/* 取景框时间码 */
+(function(){const e=document.getElementById('vfTc');if(!e)return;const t0=performance.now();const p=n=>String(n).padStart(2,'0');
+ (function f(){const s=(performance.now()-t0)/1000;e.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(Math.floor(s)%60)+':'+p(Math.floor((s%1)*25));requestAnimationFrame(f);})();})();
