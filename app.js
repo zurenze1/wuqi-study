@@ -115,7 +115,7 @@ function heroIn(){
 const tickClock=()=>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);const e=$('#hclock');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};tickClock();setInterval(tickClock,20000);
 
 /* ---------- 镜头里的人 ---------- */
-(function(){const ids=W.map(w=>w.id);const half=k=>ids.map(id=>`<img src="img/still_${id}_${k}.jpg" alt="" loading="lazy" onerror="this.remove()">`).join('');
+(function(){const ids=W.map(w=>w.id);const half=k=>ids.map(id=>`<a href="https://www.douyin.com/video/${id}" target="_blank" rel="noopener"><img src="img/still_${id}_${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('');
 const r1=$('#faces .r1'),r2=$('#faces .r2');r1.innerHTML=half(1)+half(1);r2.innerHTML=half(2)+half(2);
 gsap.to(r1,{xPercent:-50,duration:140,ease:'none',repeat:-1});gsap.fromTo(r2,{xPercent:-50},{xPercent:0,duration:160,ease:'none',repeat:-1});})();
 /* ---------- 滚动 ---------- */
@@ -142,7 +142,7 @@ secs.forEach(id=>ScrollTrigger.create({trigger:'#'+id,start:'top 50%',end:'botto
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%';$('#nav').classList.toggle('show',h.scrollTop>innerHeight*.6);},{passive:true});
 
 /* ---------- 卡片 ---------- */
-function card(w,rk){return `<a class="card reveal" href="https://www.douyin.com/video/${w.id}" target="_blank" rel="noopener"><div class="cv"><span class="rk">${rk}</span>${imgTag(w.id)}<div class="lk">${fmt(w.like)}<small>赞</small></div></div><div class="tt">${w.title}</div><div class="pl">${w.date}${w.play?' · 播放'+fmt(w.play):''}</div></a>`;}
+function card(w,rk){return `<a class="card reveal" href="https://www.douyin.com/video/${w.id}" target="_blank" rel="noopener"><div class="cv"><span class="rk">${rk}</span>${imgTag(w.id)}<div class="lk">${fmt(w.like)}<small>赞</small></div></div><div class="tt">${w.title}</div><div class="pl"><span>${w.date}</span>${w.play?'<span>播放 '+fmt(w.play)+'</span>':''}</div></a>`;}
 $('#top5').innerHTML=order.slice(0,5).map((w,i)=>card(w,i+1)).join('');
 $('#bot5').innerHTML=[...order].reverse().slice(0,5).map((w,i)=>card(w,i+1)).join('');
 $$('.card.reveal').forEach((el,i)=>gsap.to(el,{opacity:1,y:0,duration:1,delay:(i%5)*.08,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
