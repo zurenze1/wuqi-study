@@ -117,7 +117,7 @@ const tickClock=()=>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()
 /* ---------- 镜头里的人 ---------- */
 (function(){const ids=W.map(w=>w.id);const half=k=>ids.map(id=>`<a href="https://www.douyin.com/video/${id}" target="_blank" rel="noopener"><img src="img/still_${id}_${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('');
 const r1=$('#faces .r1'),r2=$('#faces .r2');r1.innerHTML=half(1)+half(1);r2.innerHTML=half(2)+half(2);
-gsap.to(r1,{xPercent:-50,duration:140,ease:'none',repeat:-1});gsap.fromTo(r2,{xPercent:-50},{xPercent:0,duration:160,ease:'none',repeat:-1});})();
+const t1=gsap.to(r1,{xPercent:-50,duration:140,ease:'none',repeat:-1});const t2=gsap.fromTo(r2,{xPercent:-50},{xPercent:0,duration:160,ease:'none',repeat:-1});let boost=0;const F=$('#faces');const add=v=>{boost=Math.min(boost+Math.abs(v)*.06,40);};F.addEventListener('wheel',e=>{const x=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(x){e.preventDefault();add(e.deltaX);}else add(e.deltaY*.35);},{passive:false});let down=null,moved=0;F.addEventListener('pointerdown',e=>{down=e.clientX;moved=0;});addEventListener('pointerup',()=>{down=null;});F.addEventListener('pointermove',e=>{if(down===null)return;const d=e.clientX-down;down=e.clientX;moved+=Math.abs(d);add(d*3);});F.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation();moved=0;}},true);F.addEventListener('dragstart',e=>e.preventDefault());gsap.ticker.add(()=>{boost*=.94;if(boost<.01)boost=0;const s=1+boost;t1.timeScale(s);t2.timeScale(s);});})();
 /* ---------- 滚动 ---------- */
 gsap.registerPlugin(ScrollTrigger);
 $$('.reveal').forEach(el=>{
